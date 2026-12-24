@@ -58,7 +58,7 @@
 %% CCS: at submission time, the submission MUST be anonymized. Hence
 %% authors MUST be commented out.
 
-\renewcommand{\shortauthors}{Anonymous Author(s)}
+% \renewcommand{\shortauthors}{Anonymous Author(s)}
 
 \begin{abstract} %% CCS: an abstract MUST be provided.
 Modern authentication commonly uses \emph{biometric credentials} such as fingerprints and faces: 
@@ -258,7 +258,7 @@ In summary~$(\S\ref{sec:conclusion})$, our contributions are both theoretical an
 
 \section{Related Work}\label{sec:related}
 \noindent
-Authentication is a constant active and prominent research area, with prior work broadly categorized into two main aspects: credentials and mechanisms. Credentials are commonly manifested as passwords~\cite{password1979}, One-Time-Password (OTP)~\cite{otp2017}, physical devices~\cite{FIDO2021} or biometric features such as fingerprints, face recognition or iris~\cite{anil2004}. 
+Authentication is a constant active and prominent research area, with prior work broadly categorized into two main aspects: credentials and mechanisms. Credentials are commonly manifested as passwords~\cite{password1979}, One-Time-Password (OTP)~\cite{rfc6238}, physical devices~\cite{FIDO2021} or biometric features such as fingerprints, face recognition or iris~\cite{anil2004}. 
 
 Extensive work has evaluated and improved the accuracy of biometric systems~\cite{Cappelli2006,Maio2002,Anil1997,LivDet2009,LivDet2011,LivDet2013,LivDet2015}. Prabhakar et al.~\cite{prabhakar2003} examine the tradeoff between two key error metrics of a biometric system, namely False Acceptance Rate~(\FAR) and False Rejection Rate~(\FRR). Sarkar et al.~\cite{sarkar2020} define the term Equal Error Rate~(\EER), the threshold where~\FAR and~\FRR are equal. They heuristically suggest it as the threshold for biometric credentials. However, these works do not define a success criterion for authentication mechanisms, nor do they explore how the presence of additional credentials can influence the optimal matching threshold of the biometric system. Hong et al.~\cite{hong1998} integrate fingerprint and face recognition, each one operates independently, using an \emph{AND mechanism}. They design a decision fusion protocol that makes a decision considering the~\FAR error metric only. However, they do not explore how one biometric credential affects the other for optimal usage, nor do they analyze the integration of biometric credentials along with other credential types within an authentication mechanism.
 
@@ -400,7 +400,7 @@ For the genuine scores, the KS statistic is~$0.04$ for the quadratic distributio
 \begin{tikzpicture}
 \begin{axis}[
     ybar,
-    legend to name=histogramlegend,
+    legend to name=histogramlegendunused,
     bar width=2pt,
     width=0.90\linewidth,
     height=0.42\linewidth,
@@ -649,22 +649,22 @@ Therefore, we can write the quadratic PDFs as
 &&
 \end{flalign*}
 These distributions define the error metrics~\FAR and~\FRR as functions of the match threshold~$t$. Denote
-\begin{multline*}
-\FAR(t)=\\
+\begin{equation*}
+\FAR(t)=
 \begin{cases}
 1, & t \le \beta_1,\\[8pt]
 \dfrac{\begin{aligned}&2(\beta_2^3-t^3)-3(\beta_1+\beta_2)(\beta_2^2-t^2)\\&\quad+6\beta_1\beta_2(\beta_2-t)\end{aligned}}{(\beta_1-\beta_2)^3}, & \beta_1 < t \le \beta_2,\\[16pt]
 0, & t > \beta_2,
 \end{cases}
-\end{multline*}
-\begin{multline*}
-\FRR(t)=\\
+\end{equation*}
+\begin{equation*}
+\FRR(t)=
 \begin{cases}
 0, & t \le \alpha_1,\\[8pt]
 \dfrac{\begin{aligned}&2(t^3-\alpha_1^3)-3(\alpha_1+\alpha_2)(t^2-\alpha_1^2)\\&\quad+6\alpha_1\alpha_2(t-\alpha_1)\end{aligned}}{(\alpha_1-\alpha_2)^3}, & \alpha_1 < t \le \alpha_2,\\[16pt]
 1, & t > \alpha_2.
 \end{cases}
-\end{multline*}
+\end{equation*}
 
 Genuine users are expected to produce higher matching scores than attackers, thus we analyze three different cases:
 
@@ -672,8 +672,8 @@ Genuine users are expected to produce higher matching scores than attackers, thu
 
 (2)~$\alpha_{1} < \beta_{1} < \beta_{2} < \alpha_{2}$~(Figure~\ref{fig:quadratic_case2_pdf}): The attacker distribution bounds lie within the range of the user distribution bounds. The mechanism’s probability of success reduces to the safe probability of the biometric credential, which is given by Equation~\ref{eqn:safe_prob}.
 The~\FAR is one for any~$t \le \beta_1$ and zero for any~$t \ge \beta_2$. Thus
-\begin{multline*}
-P_{\mathrm{success}}(t)=\\
+\begin{equation*}
+P_{\mathrm{success}}(t)=
 \begin{cases}
 0,
 & t<\beta_1,\\[8pt]
@@ -685,11 +685,11 @@ P_{\mathrm{success}}(t)=\\
 0,
 & t>\alpha_2.
 \end{cases}
-\end{multline*}
+\end{equation*}
 
 (3)~$\beta_{1} < \alpha_{1} < \beta_{2} < \alpha_{2}$~(Figure~\ref{fig:quadratic_case3_pdf}): The user and attacker distributions partially overlap. We maintain the same approach as in case~(2) to calculate the probability of success. The~\FAR is one for any~$t \le \beta_1$ and zero for any~$t \ge \beta_2$, and the~\FRR is zero for any~$t \le \alpha_1$ and one for any~$t \ge \alpha_2$. Thus, in this case, we obtain five regions of the success probability function
-\begin{multline*}
-P_{\mathrm{success}}(t)=\\
+\begin{equation*}
+P_{\mathrm{success}}(t)=
 \begin{cases}
 0,
 & t<\beta_1,\\[8pt]
@@ -704,7 +704,7 @@ P_{\mathrm{success}}(t)=\\
 0,
 & t>\alpha_2.
 \end{cases}
-\end{multline*}
+\end{equation*}
 The second and third intervals in case~(2) are identical to the third and fourth intervals in case~(3) and therefore, we analyze them together. 
 We differentiate~$P_{\text{success}}(t)$ in every interval. In the second and fourth intervals the only critical points lie at~$t=\beta_1$ and~$t=\alpha_2$, where the derivative does not change sign in the required direction, and therefore these intervals contain no maximum. We turn to the third interval, where the derivative is a cubic polynomial multiplied by two linear factors that vanish outside the interval. Thus, the critical points depend solely on the cubic term, which reveals exactly one real root. The full analysis is in Appendix~\ref{app:quad_opt_thr}.
 
@@ -1063,8 +1063,8 @@ We start by analyzing the case of an \emph{AND} mechanism that combines an atomi
 We define the atomic credential with a constant value of each of its state probabilities as~$P^1_{safe}$, $P^1_{loss}$, $P^1_{leak}$, $P^1_{stolen}$ corresponding respectively to each one of the states:~${\text{safe}}$,~${\text{loss}}$,~${\text{leak}}$ and~${\text{stolen}}$. 
 We define the biometric credential by its PDFs for the user and the attacker,~$f_U$ and~$f_A$ respectively, and its state probabilities by the error metrics~\FAR and~\FRR as described in Equation~\ref{eqn:safe_prob}. We consider uniform distribution as a first-order approximation of a biometric credential's distribution. Denote by~$u_1, u_2$ the user's PDF bounds and by~$a_1, a_2$ the attacker's PDF bounds. Moreover, we consider the overlapping case between the user and attacker distributions, as this represents the common case among real-world scenarios. Thus, we assume that~$a_1 < u_1 < a_2 < u_2$.
 We plug the state probabilities of an atomic and a biometric credential into Equation~\ref{eqn:andsuccess}. Thus, the probability of success is a function of the threshold $t$ and divided into 5 intervals. Denote:
-\begin{multline*}
-P_{\mathrm{success}}(t)=\\
+\begin{equation*}
+P_{\mathrm{success}}(t)=
 \begin{cases}
 P^1_{safe}, 
 & t \le a_1 \\
@@ -1077,7 +1077,7 @@ P^1_{safe} + P^1_{leak}\left(1-\dfrac{a_2 - t}{a_2 - a_1}\right),
 0, 
 & t > u_2 .
 \end{cases}
-\end{multline*}
+\end{equation*}
 
 The success probability is constant in the first interval, strictly increasing in the second, quadratic in the third, strictly decreasing in the fourth, and zero in the fifth.
 The global optimum therefore lies in the third interval, $u_1 < t \le a_2$, where the user and attacker distributions overlap and the success function attains an interior maximum. Denote the critical point
@@ -1581,7 +1581,7 @@ Unlike the unconstrained problem~(\S\ref{sec:equal_k_attempts}), where a single 
 \pgfplotsset{
     constraint axis/.style={
         width=\linewidth,
-        height=0.53\linewidth,
+        height=0.50\linewidth,
         xlabel={Attempt},
         xmin=1, xmax=15,
         xtick={1,...,15},
@@ -1773,101 +1773,6 @@ However, our survey finds that only two device families allow setting a numeric 
 
 \appendix %% CCS: DO NOT REMOVE
 
-\section{Open Science} %% CCS: DO NOT REMOVE
-\label{app:open_science}
-%% CCS-TODO: verify every item below and create a NEW anonymous repository
-%% for CCS (the current one is named after the S&P submission).
-All artifacts needed to evaluate our core contributions are available in an anonymous repository~\cite{biometric_full_version}:
-\begin{itemize}
-\item \emph{Full version.} The full version of this paper, with the proofs and derivations omitted here.
-\item \emph{Code.} The Python scripts that compute the success probabilities, optimize the match thresholds, fit the uniform and quadratic approximations, and generate every figure; and the Java program that scores fingerprint pairs with SourceAFIS~\cite{sourceafis}.
-\item \emph{Scores and figure data.} The genuine and impostor similarity scores we computed with SourceAFIS for both attack scenarios, and the data files from which each figure is plotted.
-\item \emph{Sensor survey.} The list of commercial sensors we surveyed, with the public documentation each classification is based on.
-\end{itemize}
-We do not redistribute the \textit{LivDet2015} fingerprint images~\cite{LivDet2015}: they are distributed by the competition organizers under a license agreement. Reviewers can obtain them from the organizers; our released scores allow reproducing all results without the images.
-
-\section{Ethical Considerations} %% CCS: the entire section MAY BE REMOVED only if it is
-                                %% clear that your paper does not raise any ethical
-                                %% concerns. In case of doubts, keep the
-                                %% section and explain why your paper does
-                                %% not raise any ethical concerns.
-%% CCS-TODO: verify the statements below.
-Our evaluation uses fingerprint images, which are biometric data of human subjects. We did not collect any new biometric data, recruit participants, or create spoofs: we only use the publicly available \textit{LivDet2015} dataset~\cite{LivDet2015} under its license, and we neither attempt to identify the individuals in it nor redistribute the images. Our sensor survey relies solely on public documentation and does not test or attack any device. Our results do not introduce a new attack; rather, they show how integrators can choose thresholds that reduce the success probability of known attacks, such as spoofing and repeated attempts. We therefore believe the benefits of this work outweigh its risks.
-
-
-\section{A Sufficient Condition for Integrating Biometric Credentials}
-\label{app:sufficient-condition}
-\noindent
-Since biometric credentials often exhibit a more common behavior~\cite{Slob2005,anil2004}, we introduce an \emph{asymptotic dominancy} condition which captures this property. We prove that adding an \emph{asymptotically dominated} biometric credential can produce a new mechanism~$\bar{M}$ with higher success probability than that of a single atomic credential mechanism~$M$, and show it is a sufficient condition.
-\begin{definition}
-\label{def:asym_dominance}
-A biometric credential with a user distribution function~$f_U(s)$ and an attacker distribution function~$f_A(s)$ are \emph{asymptotically dominated} if
-\begin{equation*}
-\begin{aligned}
-&\forall c>0\;\exists t\; \text{s.t.}:\forall s \ge t: f_A(s)\le c\,f_U(s),\textit{ or} \\
-&\forall c>0\;\exists t\; \text{s.t.}:\forall s \le t: f_U(s)\le c\,f_A(s).
-\end{aligned}
-\end{equation*}
-\end{definition}
-
-\begin{proposition}\label{thm:biometric-improves-security}
-Let~$c_1$ be an atomic credential with~$P^1_\text{safe} > 0$ and at least one of~$P^1_\text{leak},P^1_\text{loss} > 0$, $c_2$ be a biometric credential whose user distribution~$f_U(t)$ and attacker distribution~$f_A(t)$ are asymptotically dominated and~$M$ be a mechanism using~$c_1$. Then, there exists a mechanism~$\bar{M}$ using~$c_1$,~$c_2$, such that
-    \begin{equation*}
-        P_{\mathrm{success}}^{\bar{M}} > P_{\mathrm{success}}^{M}
-    \end{equation*}
-\end{proposition}
-
-\begin{proof}
-The success probability of a mechanism comprising an atomic credential only is~$P^{1}_\textit{safe}$. A biometric credential is characterized by four state probabilities that are functions of~\FAR and~\FRR
-\contprobabilities
-We observed that a sufficient condition for producing a new mechanism with greater success is described by:
-\begin{equation}\label{eqn:FRRineq}
-\frac{\FRR(t)}{1-\FAR(t)} < \frac{P^{1}_{\text{leak}}}{P^{1}_{\text{safe}}+P^{1}_{\text{leak}}}
-\end{equation}
-and
-\begin{equation}\label{eqn:FARineq}
-    \frac{\FAR(t)}{1-\FRR(t)} < \frac{P^{1}_{\text{loss}}}{P^{1}_{\text{safe}}+P^{1}_{\text{loss}}}
-\end{equation}
-Thus, we need to show that there exists an operating threshold $t$ such that either
-\begin{equation*}
-    \begin{aligned}
-    &\frac{\FRR(t)}{1-\FAR(t)} < \frac{P^{1}_{\text{leak}}}{P^{1}_{\text{safe}}+P^{1}_{\text{leak}}} \textit{, or } \\
-    &\frac{\FAR(t)}{1-\FRR(t)} < \frac{P^{1}_{\text{loss}}}{P^{1}_{\text{safe}}+P^{1}_{\text{loss}}}
-    \end{aligned}
-\end{equation*}
-We expand left hand side of Equation~\ref{eqn:FRRineq}. 
-\begin{equation*}
-\frac{\FRR(t)}{1-\FAR(t)} = \frac{\int_{-\infty}^{t} f_U(s) ds}{\int_{-\infty}^{t} f_A(s) ds}
-\end{equation*}
-By Definition~\ref{def:asym_dominance}, since the biometric credential is asymptotically dominated, it follows that there exists an operating threshold~$t$ such that for every~$s \le t$, $f_U(s) \le c\cdot\,f_A(s)$. Therefore:
-\begin{equation*}
-\frac{\int_{-\infty}^{t} f_U(s) ds}{\int_{-\infty}^{t} f_A(s) ds} \le \frac{\int_{-\infty}^{t} c \cdot f_A(s) ds}{\int_{-\infty}^{t} f_A(s) ds} = c
-\end{equation*}
-This holds~$\forall c > 0,$; thus, we can choose~$c$ to equal the right hand side of~Equation~\ref{eqn:FRRineq} and satisfy the sufficient condition.
-Similarly, we expand left hand side of Equation~\ref{eqn:FARineq}. 
-\begin{equation*}
-\frac{\FAR(t)}{1-\FRR(t)} = \frac{\int_{t}^{\infty} f_A(s) ds}{\int_{t}^{\infty} f_U(s) ds}
-\end{equation*}
-By Definition~\ref{def:asym_dominance}, since the biometric credential is asymptotically dominated, it follows that there exists an operating threshold~$t$ such that for every~$s \ge t,$ $f_A(s) \le c\cdot\,f_U(s)$. Therefore,
-\begin{equation*}
-\frac{\int_{t}^{\infty} f_A(s) ds}{\int_{t}^{\infty} f_U(s) ds} \le \frac{\int_{t}^{\infty} c \cdot f_U(s) ds}{\int_{t}^{\infty} f_U(s) ds} = c, \forall c > 0
-\end{equation*}
-We have showed that~$\forall c>0$ either~$\frac{\FAR(t)}{1-\FRR(t)} < c$ or $\frac{\FRR(t)}{1-\FAR(t)} < c$. Therefore, integrating an asymptotically dominated biometric credential with an atomic credential produces~$\bar{M}$ with greater success probability.
-\end{proof}
-
-This proof is non trivial, as the integration of an atomic credential mechanism with another atomic credential, does not necessarily produce a new mechanism with higher success probability. Moreover, we have shown that integrating a biometric credential into an atomic credential mechanism without adjusting the match threshold~$t$ may reduce the mechanism's success probability~$(\S\ref{sec:two_credentials_empirical_eval})$. Thus, Proposition~\ref{thm:suf_nec_cond_for_improve} and Proposition~\ref{thm:biometric-improves-security} emphasize the importance of adjusting the threshold when adding a biometric credential into an authentication mechanism.
-The \emph{asymptotically dominated} condition reflects practical scenarios, as for very low score values~$s$ the attacker distribution dominates the user distribution, and vice versa for very high values of~$s$. 
-
-\section{Biometric Sensors Survey Table}\label{app:Bio_table}
-\noindent
-Table~\ref{tab:device_survey} shows all the commercially available devices we surveyed. Rows are grouped by threshold exposure, from devices permitting an arbitrary match threshold down to those exposing none, followed by the capture-only devices outside our scope. The~\emph{On-sensor} column indicates whether the device performs matching and emits an accept/reject verdict itself. The~\emph{Threshold exposure} column gives the mechanism, if any, by which an integrator may influence the decision boundary. Families from one manufacturer sharing a modality and threshold mechanism are listed on a single row, so the family counts in the group headings exceed the number of rows. Each entry cites the manufacturer documentation from which its classification was drawn.
-% ---------------------------------------------------------------------------
-% Comparison of surveyed biometric device families.
-% Requires: booktabs only. Spans both columns (table*).
-% Families sharing a manufacturer, modality and threshold mechanism share a row;
-% group headings give the family count, which exceeds the row count.
-% ---------------------------------------------------------------------------
-
 \begin{table*}[t]
 \centering
 \caption{Surveyed biometric device families, grouped by threshold exposure.
@@ -1932,10 +1837,70 @@ $^{\ddagger}$On-device matching is one of three selectable operating modes.
 $^{\S}$Face detection only: no template store and no identity decision.
 \end{table*}
 
+\section{Open Science} %% CCS: DO NOT REMOVE
+\label{app:open_science}
+%% CCS-TODO: verify every item below and create a NEW anonymous repository
+%% for CCS (the current one is named after the S&P submission).
+All artifacts needed to evaluate our core contributions are available in an anonymous repository~\cite{biometric_full_version}:
+\begin{itemize}
+\item \emph{Full version.} The full version of this paper, with the proofs and derivations omitted here.
+\item \emph{Code.} The Python scripts that compute the success probabilities, optimize the match thresholds, fit the uniform and quadratic approximations, and generate all figures; and the Java program that scores fingerprints with SourceAFIS~\cite{sourceafis}.
+\item \emph{Scores and figure data.} The genuine and impostor similarity scores we computed with SourceAFIS for both attack scenarios, and the data files from which each figure is plotted.
+\item \emph{Sensor survey.} The list of commercial sensors we surveyed, with the public documentation behind each classification.
+\end{itemize}
+We do not redistribute the \textit{LivDet2015} fingerprint images~\cite{LivDet2015}: they are distributed by the competition organizers under a license agreement. Reviewers can obtain them from the organizers; our released scores allow reproducing all results without the images.
+
+\section{Ethical Considerations} %% CCS: the entire section MAY BE REMOVED only if it is
+This work does not involve experiments with human subjects, recruitment of participants, or collection of new data. Our evaluation uses the existing \textit{LivDet2015} fingerprint dataset~\cite{LivDet2015}, which is available for research use under a license agreement. We use it only to estimate score distributions and error rates, report only aggregate statistics, and do not attempt to identify individuals, link samples across datasets, or redistribute the images.
+
+We consulted our institution's IRB. The IRB chair indicated that, because the research uses existing data and introduces no human subjects research procedure, it does not require ethics review, provided that the original data collection permits secondary analysis.
+
+Our sensor survey relies solely on public documentation. Our results introduce no new attack; rather, they help integrators choose thresholds that reduce the success of known attacks.
+
+\section{Generative AI Usage} %% CCS: required when AI tools generated substantive content (including code)
+\label{app:gen_ai}
+We used Claude (Anthropic) and ChatGPT (OpenAI) for two purposes. First, we used them to check the grammar of the paper's text. Second, we used them to help generate the code of our empirical evaluation. All outputs were inspected and manually validated by us to ensure accuracy and originality.
+
+
+\section{A Sufficient Condition for Integrating Biometric Credentials}
+\label{app:sufficient-condition}
+\noindent
+Since biometric credentials often exhibit a more common behavior~\cite{Slob2005,anil2004}, we introduce an \emph{asymptotic dominancy} condition which captures this property. We prove that adding an \emph{asymptotically dominated} biometric credential can produce a new mechanism~$\bar{M}$ with higher success probability than that of a single atomic credential mechanism~$M$, and show it is a sufficient condition.
+\begin{definition}
+\label{def:asym_dominance}
+A biometric credential with a user distribution function~$f_U(s)$ and an attacker distribution function~$f_A(s)$ are \emph{asymptotically dominated} if
+\begin{equation*}
+\begin{aligned}
+&\forall c>0\;\exists t\; \text{s.t.}:\forall s \ge t: f_A(s)\le c\,f_U(s),\textit{ or} \\
+&\forall c>0\;\exists t\; \text{s.t.}:\forall s \le t: f_U(s)\le c\,f_A(s).
+\end{aligned}
+\end{equation*}
+\end{definition}
+
+\begin{proposition}\label{thm:biometric-improves-security}
+Let~$c_1$ be an atomic credential with~$P^1_\text{safe} > 0$ and at least one of~$P^1_\text{leak},P^1_\text{loss} > 0$, $c_2$ be a biometric credential whose user distribution~$f_U(t)$ and attacker distribution~$f_A(t)$ are asymptotically dominated and~$M$ be a mechanism using~$c_1$. Then, there exists a mechanism~$\bar{M}$ using~$c_1$,~$c_2$, such that
+    \begin{equation*}
+        P_{\mathrm{success}}^{\bar{M}} > P_{\mathrm{success}}^{M}
+    \end{equation*}
+\end{proposition}
+\noindent
+The proof is in the full version of this report~\cite{biometric_full_version}.
+
+\section{Biometric Sensors Survey Table}\label{app:Bio_table}
+\noindent
+Table~\ref{tab:device_survey} shows all the commercially available devices we surveyed. Rows are grouped by threshold exposure, from devices permitting an arbitrary match threshold down to those exposing none, followed by the capture-only devices outside our scope. The~\emph{On-sensor} column indicates whether the device performs matching and emits an accept/reject verdict itself. The~\emph{Threshold exposure} column gives the mechanism, if any, by which an integrator may influence the decision boundary. Families from one manufacturer sharing a modality and threshold mechanism are listed on a single row, so the family counts in the group headings exceed the number of rows. Each entry cites the manufacturer documentation from which its classification was drawn.
+% ---------------------------------------------------------------------------
+% Comparison of surveyed biometric device families.
+% Requires: booktabs only. Spans both columns (table*).
+% Families sharing a manufacturer, modality and threshold mechanism share a row;
+% group headings give the family count, which exceeds the row count.
+% ---------------------------------------------------------------------------
+
 \section{Closed Form of the Quadratic Optimal Threshold}\label{app:quad_opt_thr}
 \noindent
 We derive the optimal threshold for a quadratic distribution, which is a second-order approximation of a biometric credential score distribution. As shown in~$(\S\ref{sec:quadratic_biocred})$, the optimal threshold is the single real root of the cubic in the third interval.
 Let
+\begingroup\allowdisplaybreaks
 \begin{align*}
 p &= 13\alpha_1^2 - 2\alpha_1(13\alpha_2 + \beta_1 - \beta_2) + 25\alpha_2^2 \\
   &\quad - 2\alpha_2(11\beta_1 + \beta_2) + 25\beta_1^2 - 26\beta_1\beta_2 + 13\beta_2^2, \\[4pt]
@@ -1950,6 +1915,7 @@ w &= 19\alpha_1^3 + 3\alpha_1^2(17\alpha_2 - 43\beta_1 + 7\beta_2) \\
 D &= \sqrt{-p^3 + (\alpha_1 - \alpha_2 - \beta_1 + \beta_2)^2 r^2}, \\[4pt]
 C &= \sqrt[3]{w + D}.
 \end{align*}
+\endgroup
 The optimal threshold is then
 \begin{equation*}
 t_{\text{opt}} = \frac{1}{12}\left(C + \frac{p}{C} + \alpha_1 + 5\alpha_2 + 5\beta_1 + \beta_2\right).
