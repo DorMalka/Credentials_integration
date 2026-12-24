@@ -34,6 +34,17 @@
 \sloppy
 
 \title{Biometric Authentication Mechanisms}
+
+\author{
+\IEEEauthorblockN{Dor Malka}
+\IEEEauthorblockA{Technion\\
+dm29@campus.technion.ac.il}
+\and
+\IEEEauthorblockN{Ittay Eyal}
+\IEEEauthorblockA{Technion\\
+ittay@technion.ac.il}
+}
+
 \maketitle
 
 \begin{abstract}
@@ -157,7 +168,7 @@ To identify an optimal mechanism, we derive closed-form expressions for the mech
     draw=none,
     forget plot
 ]
-table [x=x, y=FRR] {figs/fig_2continuous/gaussian_far_frr_data.txt}
+table [x=x, y=FRR] {gaussian_far_frr_data.txt}
 \closedcycle;
 
 % FAR shaded area: attacker accepted
@@ -167,17 +178,17 @@ table [x=x, y=FRR] {figs/fig_2continuous/gaussian_far_frr_data.txt}
     draw=none,
     forget plot
 ]
-table [x=x, y=FAR] {figs/fig_2continuous/gaussian_far_frr_data.txt}
+table [x=x, y=FAR] {gaussian_far_frr_data.txt}
 \closedcycle;
 
 % User distribution
 \addplot[blue, thick, mark=none]
-table [x=x, y=user] {figs/fig_2continuous/gaussian_far_frr_data.txt};
+table [x=x, y=user] {gaussian_far_frr_data.txt};
 \addlegendentry{User}
 
 % Attacker distribution
 \addplot[red, thick, mark=none]
-table [x=x, y=attacker] {figs/fig_2continuous/gaussian_far_frr_data.txt};
+table [x=x, y=attacker] {gaussian_far_frr_data.txt};
 \addlegendentry{Attacker}
 
 % Threshold line
@@ -364,7 +375,7 @@ For the genuine scores, the KS statistic is~$0.04$ for the quadratic distributio
     clip=true
 ]
 \addplot+[ybar, fill=red, draw=black]
-table [x=bin, y=impostor] {figs/fig_different_users_sourceafsi/sourceafis_histogram_data.txt};
+table [x=bin, y=impostor] {sourceafis_histogram_data.txt};
 \end{axis}
 
 \begin{axis}[
@@ -388,7 +399,7 @@ table [x=bin, y=impostor] {figs/fig_different_users_sourceafsi/sourceafis_histog
     clip=true
 ]
 \addplot+[ybar, fill=blue, fill opacity=0.5]
-table [x=bin, y=genuine] {figs/fig_different_users_sourceafsi/sourceafis_histogram_data.txt};
+table [x=bin, y=genuine] {sourceafis_histogram_data.txt};
 \addlegendentry{Genuine}
 
 \addlegendimage{fill=red, mark=none}
@@ -419,7 +430,7 @@ table [x=bin, y=genuine] {figs/fig_different_users_sourceafsi/sourceafis_histogr
 ]
 \addplot+[ybar, fill=red, draw=black]
 table[x=score, y=impostor]
-{figs/fig_spoofed_users/livdet_sourceafis_histogram_best_of_probes_data.txt};
+{livdet_sourceafis_histogram_best_of_probes_data.txt};
 \end{axis}
 
 \begin{axis}[
@@ -440,7 +451,7 @@ table[x=score, y=impostor]
 ]
 \addplot+[ybar, fill=blue, draw=blue, fill opacity=0.5]
 table[x=score, y=genuine]
-{figs/fig_spoofed_users/livdet_sourceafis_histogram_best_of_probes_data.txt};
+{livdet_sourceafis_histogram_best_of_probes_data.txt};
 \end{axis}
 \end{tikzpicture}
 \caption{Spoofing attack.}
@@ -485,27 +496,27 @@ table[x=score, y=genuine]
     legend style={draw=black, fill=white, font=\scriptsize}
 ]
 \addplot[only marks, red, mark=*, mark size=0.9pt]
-table[x=T, y=FAR] {figs/fig_different_users_sourceafsi/sourceafis_far_frr_data.txt};
+table[x=T, y=FAR] {sourceafis_far_frr_data.txt};
 \addlegendentry{Empirical \FAR}
 
 \addplot[only marks, blue, mark=*, mark size=0.9pt]
-table[x=T, y=FRR] {figs/fig_different_users_sourceafsi/sourceafis_far_frr_data.txt};
+table[x=T, y=FRR] {sourceafis_far_frr_data.txt};
 \addlegendentry{Empirical \FRR}
 
 \addplot[impostor curve, uniform model]
-table[x=T, y=FAR_uniform] {figs/fig_different_users_sourceafsi/sourceafis_far_frr_data.txt};
+table[x=T, y=FAR_uniform] {sourceafis_far_frr_data.txt};
 \addlegendentry{Uniform \FAR}
 
 \addplot[genuine curve, uniform model]
-table[x=T, y=FRR_uniform] {figs/fig_different_users_sourceafsi/sourceafis_far_frr_data.txt};
+table[x=T, y=FRR_uniform] {sourceafis_far_frr_data.txt};
 \addlegendentry{Uniform \FRR}
 
 \addplot[impostor curve, quadratic model]
-table[x=T, y=FAR_quadratic] {figs/fig_different_users_sourceafsi/sourceafis_far_frr_data.txt};
+table[x=T, y=FAR_quadratic] {sourceafis_far_frr_data.txt};
 \addlegendentry{Quadratic \FAR}
 
 \addplot[genuine curve, quadratic model]
-table[x=T, y=FRR_quadratic] {figs/fig_different_users_sourceafsi/sourceafis_far_frr_data.txt};
+table[x=T, y=FRR_quadratic] {sourceafis_far_frr_data.txt};
 \addlegendentry{Quadratic \FRR}
 \end{axis}
 \end{tikzpicture}
@@ -518,22 +529,22 @@ table[x=T, y=FRR_quadratic] {figs/fig_different_users_sourceafsi/sourceafis_far_
 \begin{tikzpicture}
 \begin{axis}[ksaxis]
 \addplot[only marks, red, mark=*, mark size=0.9pt]
-table[x=T, y=FAR] {figs/fig_spoofed_users/livdet_sourceafis_far_frr_best_of_probes_data.txt};
+table[x=T, y=FAR] {livdet_sourceafis_far_frr_best_of_probes_data.txt};
 
 \addplot[only marks, blue, mark=*, mark size=0.9pt]
-table[x=T, y=FRR] {figs/fig_spoofed_users/livdet_sourceafis_far_frr_best_of_probes_data.txt};
+table[x=T, y=FRR] {livdet_sourceafis_far_frr_best_of_probes_data.txt};
 
 \addplot[impostor curve, uniform model]
-table[x=T, y=FAR_uniform] {figs/fig_spoofed_users/livdet_sourceafis_far_frr_best_of_probes_data.txt};
+table[x=T, y=FAR_uniform] {livdet_sourceafis_far_frr_best_of_probes_data.txt};
 
 \addplot[genuine curve, uniform model]
-table[x=T, y=FRR_uniform] {figs/fig_spoofed_users/livdet_sourceafis_far_frr_best_of_probes_data.txt};
+table[x=T, y=FRR_uniform] {livdet_sourceafis_far_frr_best_of_probes_data.txt};
 
 \addplot[impostor curve, quadratic model]
-table[x=T, y=FAR_quadratic] {figs/fig_spoofed_users/livdet_sourceafis_far_frr_best_of_probes_data.txt};
+table[x=T, y=FAR_quadratic] {livdet_sourceafis_far_frr_best_of_probes_data.txt};
 
 \addplot[genuine curve, quadratic model]
-table[x=T, y=FRR_quadratic] {figs/fig_spoofed_users/livdet_sourceafis_far_frr_best_of_probes_data.txt};
+table[x=T, y=FRR_quadratic] {livdet_sourceafis_far_frr_best_of_probes_data.txt};
 \end{axis}
 \end{tikzpicture}
 \caption{Spoofing attack.}
@@ -686,10 +697,10 @@ We differentiate~$P_{\text{success}}(t)$ in every interval. In the second and fo
     legend style={draw=black, fill=white}
 ]
 \addplot[blue, thick, mark=none]
-table [x=s, y=PU_case1] {figs/fig_parabola/quadratic_three_cases.txt};
+table [x=s, y=PU_case1] {quadratic_three_cases.txt};
 \addlegendentry{User}
 \addplot[red, thick, mark=none]
-table [x=s, y=PA_case1] {figs/fig_parabola/quadratic_three_cases.txt};
+table [x=s, y=PA_case1] {quadratic_three_cases.txt};
 \addlegendentry{Attacker}
 \end{axis}
 \end{tikzpicture}
@@ -709,9 +720,9 @@ table [x=s, y=PA_case1] {figs/fig_parabola/quadratic_three_cases.txt};
     xticklabels={$0$,$\alpha_1$,$\beta_1$,$\beta_2$,$\alpha_2$}
 ]
 \addplot[blue, thick, mark=none]
-table [x=s, y=PU_case2] {figs/fig_parabola/quadratic_three_cases.txt};
+table [x=s, y=PU_case2] {quadratic_three_cases.txt};
 \addplot[red, thick, mark=none]
-table [x=s, y=PA_case2] {figs/fig_parabola/quadratic_three_cases.txt};
+table [x=s, y=PA_case2] {quadratic_three_cases.txt};
 \end{axis}
 \end{tikzpicture}
 \vspace{-0.4em}
@@ -731,9 +742,9 @@ table [x=s, y=PA_case2] {figs/fig_parabola/quadratic_three_cases.txt};
     xticklabels={$0$,$\beta_1$,$\alpha_1$,$\beta_2$,$\alpha_2$}
 ]
 \addplot[blue, thick, mark=none]
-table [x=s, y=PU_case3] {figs/fig_parabola/quadratic_three_cases.txt};
+table [x=s, y=PU_case3] {quadratic_three_cases.txt};
 \addplot[red, thick, mark=none]
-table [x=s, y=PA_case3] {figs/fig_parabola/quadratic_three_cases.txt};
+table [x=s, y=PA_case3] {quadratic_three_cases.txt};
 \end{axis}
 \end{tikzpicture}
 \vspace{-0.4em}
@@ -770,15 +781,15 @@ table [x=s, y=PA_case3] {figs/fig_parabola/quadratic_three_cases.txt};
     legend style={draw=black, fill=white}
 ]
 \addplot[black, thick, mark=none]
-table [x=s, y=Ps] {figs/fig_parabola/parabola_case_a.txt};
+table [x=s, y=Ps] {parabola_case_a.txt};
 \addlegendentry{Success Curve}
 
 \addplot[only marks, mark=*, mark size=1.3pt, blue]
-table [x=T_opt, y=Ps_opt] {figs/fig_parabola/parabola_case_a_points.txt};
+table [x=T_opt, y=Ps_opt] {parabola_case_a_points.txt};
 \addlegendentry{Optimal Point}
 
 \addplot[only marks, mark=*, mark size=1.3pt, red]
-table [x=T_eer, y=Ps_eer] {figs/fig_parabola/parabola_case_a_points.txt};
+table [x=T_eer, y=Ps_eer] {parabola_case_a_points.txt};
 \addlegendentry{EER Point}
 \end{axis}
 \end{tikzpicture}
@@ -801,13 +812,13 @@ table [x=T_eer, y=Ps_eer] {figs/fig_parabola/parabola_case_a_points.txt};
     ytick=\empty
 ]
 \addplot[black, thick, mark=none]
-table [x=s, y=Ps] {figs/fig_parabola/parabola_case_b.txt};
+table [x=s, y=Ps] {parabola_case_b.txt};
 
 \addplot[only marks, mark=*, mark size=1.3pt, blue]
-table [x=T_opt, y=Ps_opt] {figs/fig_parabola/parabola_case_b_points.txt};
+table [x=T_opt, y=Ps_opt] {parabola_case_b_points.txt};
 
 \addplot[only marks, mark=*, mark size=1.3pt, red]
-table [x=T_eer, y=Ps_eer] {figs/fig_parabola/parabola_case_b_points.txt};
+table [x=T_eer, y=Ps_eer] {parabola_case_b_points.txt};
 \end{axis}
 \end{tikzpicture}
 \caption{Attacker with medium variance.}
@@ -829,13 +840,13 @@ table [x=T_eer, y=Ps_eer] {figs/fig_parabola/parabola_case_b_points.txt};
     ytick=\empty
 ]
 \addplot[black, thick, mark=none]
-table [x=s, y=Ps] {figs/fig_parabola/parabola_case_c.txt};
+table [x=s, y=Ps] {parabola_case_c.txt};
 
 \addplot[only marks, mark=*, mark size=1.3pt, blue]
-table [x=T_opt, y=Ps_opt] {figs/fig_parabola/parabola_case_c_points.txt};
+table [x=T_opt, y=Ps_opt] {parabola_case_c_points.txt};
 
 \addplot[only marks, mark=*, mark size=1.3pt, red]
-table [x=T_eer, y=Ps_eer] {figs/fig_parabola/parabola_case_c_points.txt};
+table [x=T_eer, y=Ps_eer] {parabola_case_c_points.txt};
 \end{axis}
 \end{tikzpicture}
 \caption{Attacker with high variance.}
@@ -879,11 +890,11 @@ To quantify the effect of the variance on the deviation between the optimal thre
     }
 ]
 \addplot[thick, blue, mark=none]
-table [x=variance, y=Pmax] {figs/fig_parabola/gap_vs_variance_parabola.txt};
+table [x=variance, y=Pmax] {gap_vs_variance_parabola.txt};
 \addlegendentry{$P_{\max}$}
 
 \addplot[thick, red, dashed, mark=none]
-table [x=variance, y=PEER] {figs/fig_parabola/gap_vs_variance_parabola.txt};
+table [x=variance, y=PEER] {gap_vs_variance_parabola.txt};
 \addlegendentry{$P_{\EER}$}
 \end{axis}
 \end{tikzpicture}
@@ -927,15 +938,15 @@ Across both attack scenarios, optimizing the threshold marginally improves the s
 ]
 
 \addplot[thick, blue, mark=none]
-table [x=T, y=P_success] {figs/fig_different_users_sourceafsi/sourceafis_p_success_data.txt};
+table [x=T, y=P_success] {sourceafis_p_success_data.txt};
 \addlegendentry{$P_{\mathrm{success}}(t)$}
 
 \addplot[only marks, mark=square*, mark size=1.4pt, myGreen]
-table [x=T_eer, y=P_eer] {figs/fig_different_users_sourceafsi/sourceafis_p_success_points.txt};
+table [x=T_eer, y=P_eer] {sourceafis_p_success_points.txt};
 \addlegendentry{$P_{\mathrm{success}}(t_{\EER})$}
 
 \addplot[only marks, mark=*, mark size=1.6pt, myRed]
-table [x=T_opt, y=P_opt] {figs/fig_different_users_sourceafsi/sourceafis_p_success_points.txt};
+table [x=T_opt, y=P_opt] {sourceafis_p_success_points.txt};
 \addlegendentry{Optimal point}
 
 \end{axis}
@@ -972,15 +983,15 @@ table [x=T_opt, y=P_opt] {figs/fig_different_users_sourceafsi/sourceafis_p_succe
 ]
 
 \addplot[thick, blue, mark=none]
-table [x=T, y=P_success] {figs/fig_spoofed_users/livdet_sourceafis_p_success_best_of_probes_data.txt};
+table [x=T, y=P_success] {livdet_sourceafis_p_success_best_of_probes_data.txt};
 \addlegendentry{$P_{\mathrm{success}}(t)$}
 
 \addplot[only marks, mark=square*, mark size=1.4pt, myGreen]
-table [x=T_eer, y=P_eer] {figs/fig_spoofed_users/livdet_sourceafis_p_success_best_of_probes_points.txt};
+table [x=T_eer, y=P_eer] {livdet_sourceafis_p_success_best_of_probes_points.txt};
 \addlegendentry{$P_{\mathrm{success}}(t_{\EER})$}
 
 \addplot[only marks, mark=*, mark size=1.6pt, myRed]
-table [x=T_opt, y=P_opt] {figs/fig_spoofed_users/livdet_sourceafis_p_success_best_of_probes_points.txt};
+table [x=T_opt, y=P_opt] {livdet_sourceafis_p_success_best_of_probes_points.txt};
 \addlegendentry{Optimal point}
 
 \end{axis}
@@ -1100,27 +1111,27 @@ The picture changes when the attacker is spoofing the fingerprints, since the ov
 ]
 
 \addplot[thick, blue, mark=none]
-table [x=T, y=P_and] {figs/fig_different_users_sourceafsi/sourceafis_success_and_or_data.txt};
+table [x=T, y=P_and] {sourceafis_success_and_or_data.txt};
 \addlegendentry{$P_{\mathrm{success}}^{\mathrm{AND}}(t)$}
 
 \addplot[thick, myOrange, mark=none]
-table [x=T, y=P_or] {figs/fig_different_users_sourceafsi/sourceafis_success_and_or_data.txt};
+table [x=T, y=P_or] {sourceafis_success_and_or_data.txt};
 \addlegendentry{$P_{\mathrm{success}}^{\mathrm{OR}}(t)$}
 
 \addplot[only marks, mark=*, mark size=1.5pt, blue]
-table [x=T_and_opt, y=P_and_opt] {figs/fig_different_users_sourceafsi/sourceafis_success_and_or_points.txt};
+table [x=T_and_opt, y=P_and_opt] {sourceafis_success_and_or_points.txt};
 \addlegendentry{AND optimum}
 
 \addplot[only marks, mark=x, mark size=1.9pt, myOrange]
-table [x=T_or_opt, y=P_or_opt] {figs/fig_different_users_sourceafsi/sourceafis_success_and_or_points.txt};
+table [x=T_or_opt, y=P_or_opt] {sourceafis_success_and_or_points.txt};
 \addlegendentry{OR optimum}
 
 \addplot[only marks, mark=square*, mark size=1.4pt, myGreen]
-table [x=T_eer, y=P_and_eer] {figs/fig_different_users_sourceafsi/sourceafis_success_and_or_points.txt};
+table [x=T_eer, y=P_and_eer] {sourceafis_success_and_or_points.txt};
 \addlegendentry{AND at \EER}
 
 \addplot[only marks, mark=diamond*, mark size=1.5pt, myRed]
-table [x=T_eer, y=P_or_eer] {figs/fig_different_users_sourceafsi/sourceafis_success_and_or_points.txt};
+table [x=T_eer, y=P_or_eer] {sourceafis_success_and_or_points.txt};
 \addlegendentry{OR at \EER}
 
 \addplot[thick, black, dashed, domain=0:100] {0.7};
@@ -1140,22 +1151,22 @@ table [x=T_eer, y=P_or_eer] {figs/fig_different_users_sourceafsi/sourceafis_succ
 ]
 
 \addplot[thick, blue, mark=none]
-table [x=T, y=P_and] {figs/fig_spoofed_users/livdet_sourceafis_success_and_or_best_of_probes_data.txt};
+table [x=T, y=P_and] {livdet_sourceafis_success_and_or_best_of_probes_data.txt};
 
 \addplot[thick, myOrange, mark=none]
-table [x=T, y=P_or] {figs/fig_spoofed_users/livdet_sourceafis_success_and_or_best_of_probes_data.txt};
+table [x=T, y=P_or] {livdet_sourceafis_success_and_or_best_of_probes_data.txt};
 
 \addplot[only marks, mark=*, mark size=1.5pt, blue]
-table [x=T_and_opt, y=P_and_opt] {figs/fig_spoofed_users/livdet_sourceafis_success_and_or_best_of_probes_points.txt};
+table [x=T_and_opt, y=P_and_opt] {livdet_sourceafis_success_and_or_best_of_probes_points.txt};
 
 \addplot[only marks, mark=x, mark size=1.9pt, myOrange]
-table [x=T_or_opt, y=P_or_opt] {figs/fig_spoofed_users/livdet_sourceafis_success_and_or_best_of_probes_points.txt};
+table [x=T_or_opt, y=P_or_opt] {livdet_sourceafis_success_and_or_best_of_probes_points.txt};
 
 \addplot[only marks, mark=square*, mark size=1.4pt, myGreen]
-table [x=T_eer, y=P_and_eer] {figs/fig_spoofed_users/livdet_sourceafis_success_and_or_best_of_probes_points.txt};
+table [x=T_eer, y=P_and_eer] {livdet_sourceafis_success_and_or_best_of_probes_points.txt};
 
 \addplot[only marks, mark=diamond*, mark size=1.5pt, myRed]
-table [x=T_eer, y=P_or_eer] {figs/fig_spoofed_users/livdet_sourceafis_success_and_or_best_of_probes_points.txt};
+table [x=T_eer, y=P_or_eer] {livdet_sourceafis_success_and_or_best_of_probes_points.txt};
 
 \addplot[thick, black, dashed, domain=0:100] {0.7};
 
@@ -1368,17 +1379,17 @@ The mechanism’s success probability therefore rises with~$k$, reaching~$0.75$ 
 
 \addplot[green!60!black, solid, mark=*]
 table[x=k, y=P_success_max]
-{figs/fig_spoofed_users/livdet_fixed_prefix_far_frr_success_by_k.txt};
+{livdet_fixed_prefix_far_frr_success_by_k.txt};
 \addlegendentry{$P_{\mathrm{success}}^{\max}$}
 
 \addplot[blue, dashed, mark=square*]
 table[x=k, y=P_success_EER]
-{figs/fig_spoofed_users/livdet_fixed_prefix_far_frr_success_by_k.txt};
+{livdet_fixed_prefix_far_frr_success_by_k.txt};
 \addlegendentry{$P_{\mathrm{success}}(t_{\mathrm{EER}})$}
 
 \addplot[red, densely dotted, mark=triangle*]
 table[x=k, y=P_success_single_attempt_optimum]
-{figs/fig_spoofed_users/livdet_fixed_prefix_far_frr_success_by_k.txt};
+{livdet_fixed_prefix_far_frr_success_by_k.txt};
 \addlegendentry{$P_{\mathrm{success}}(t_{\mathrm{opt}}^{(1)})$}
 
 \end{axis}
@@ -1425,7 +1436,7 @@ table[x=k, y=P_success_single_attempt_optimum]
 table[
     x=k,
     y=P_success_optimized
-] {figs/fig_spoofed_users/livdet_unconstrained_success_convergence.txt};
+] {livdet_unconstrained_success_convergence.txt};
 \addlegendentry{Optimized overall success}
 
 \end{axis}
@@ -1556,7 +1567,6 @@ Unlike the unconstrained problem~(\S\ref{sec:equal_k_attempts}), where a single 
 
 \begin{figure}[t]
 \centering
-\def\PolicyData{figs/fig_spoofed_users/livdet_success_constraints_comparison.txt}
 
 \begin{subfigure}{\linewidth}
 \centering
@@ -1568,13 +1578,13 @@ Unlike the unconstrained problem~(\S\ref{sec:equal_k_attempts}), where a single 
 ]
 
 \addplot[black, thick, solid, mark=*, mark size=1pt, mark options={solid}]
-table[x=Attempt, y=Threshold_0_6] {\PolicyData};
+table[x=Attempt, y=Threshold_0_6] {livdet_success_constraints_comparison.txt};
 
 \addplot[black, thick, densely dotted, mark=*, mark size=1pt, mark options={solid}]
-table[x=Attempt, y=Threshold_0_7] {\PolicyData};
+table[x=Attempt, y=Threshold_0_7] {livdet_success_constraints_comparison.txt};
 
 \addplot[black, thick, dashed, mark=*, mark size=1pt, mark options={solid}]
-table[x=Attempt, y=Threshold_0_75] {\PolicyData};
+table[x=Attempt, y=Threshold_0_75] {livdet_success_constraints_comparison.txt};
 
 \end{axis}
 \end{tikzpicture}
@@ -1587,15 +1597,15 @@ table[x=Attempt, y=Threshold_0_75] {\PolicyData};
 \begin{axis}[success axis]
 
 \addplot[blue, thick, solid, mark=o, mark options={solid}]
-table[x=Attempt, y=P_success_0_6] {\PolicyData};
+table[x=Attempt, y=P_success_0_6] {livdet_success_constraints_comparison.txt};
 \addlegendentry{$P'=0.6$}
 
 \addplot[red, thick, densely dotted, mark=square, mark options={solid}]
-table[x=Attempt, y=P_success_0_7] {\PolicyData};
+table[x=Attempt, y=P_success_0_7] {livdet_success_constraints_comparison.txt};
 \addlegendentry{$P'=0.7$}
 
 \addplot[teal!70!black, thick, dashed, mark=triangle, mark options={solid}]
-table[x=Attempt, y=P_success_0_75] {\PolicyData};
+table[x=Attempt, y=P_success_0_75] {livdet_success_constraints_comparison.txt};
 \addlegendentry{$P'=0.75$}
 
 \end{axis}
@@ -1614,7 +1624,6 @@ table[x=Attempt, y=P_success_0_75] {\PolicyData};
 
 \begin{figure}[t]
 \centering
-\def\PolicyData{figs/fig_spoofed_users/livdet_mean_limits_comparison.txt}
 
 \begin{subfigure}{\linewidth}
 \centering
@@ -1626,13 +1635,13 @@ table[x=Attempt, y=P_success_0_75] {\PolicyData};
 ]
 
 \addplot[black, thick, solid, mark=*, mark size=1pt, mark options={solid}]
-table[x=Attempt, y=Threshold_1_5] {\PolicyData};
+table[x=Attempt, y=Threshold_1_5] {livdet_mean_limits_comparison.txt};
 
 \addplot[black, thick, densely dotted, mark=*, mark size=1pt, mark options={solid}]
-table[x=Attempt, y=Threshold_1_9] {\PolicyData};
+table[x=Attempt, y=Threshold_1_9] {livdet_mean_limits_comparison.txt};
 
 \addplot[black, thick, dashed, mark=*, mark size=1pt, mark options={solid}]
-table[x=Attempt, y=Threshold_2_4] {\PolicyData};
+table[x=Attempt, y=Threshold_2_4] {livdet_mean_limits_comparison.txt};
 
 \end{axis}
 \end{tikzpicture}
@@ -1645,15 +1654,15 @@ table[x=Attempt, y=Threshold_2_4] {\PolicyData};
 \begin{axis}[success axis]
 
 \addplot[blue, thick, solid, mark=o, mark options={solid}]
-table[x=Attempt, y=P_success_1_5] {\PolicyData};
+table[x=Attempt, y=P_success_1_5] {livdet_mean_limits_comparison.txt};
 \addlegendentry{$\mu'=1.5$}
 
 \addplot[red, thick, densely dotted, mark=square, mark options={solid}]
-table[x=Attempt, y=P_success_1_9] {\PolicyData};
+table[x=Attempt, y=P_success_1_9] {livdet_mean_limits_comparison.txt};
 \addlegendentry{$\mu'=1.9$}
 
 \addplot[teal!70!black, thick, dashed, mark=triangle, mark options={solid}]
-table[x=Attempt, y=P_success_2_4] {\PolicyData};
+table[x=Attempt, y=P_success_2_4] {livdet_mean_limits_comparison.txt};
 \addlegendentry{$\mu'=2.4$}
 
 \end{axis}
@@ -1695,6 +1704,9 @@ This would allow integrators to select thresholds according to their requirement
 In a single-attempt mechanism using a biometric credential alone, optimizing the threshold yields only small improvements. But when the credential is combined with other credentials or used across multiple attempts, the optimal threshold depends on the mechanism and differs from the heuristic one. We characterize a condition under which adding a biometric credential always improves the mechanism’s success, and find that the optimal threshold depends on the number of allowed attempts. Simulating spoofing attacks, threshold optimization reduces the failure probability by~20-72\%, and increases the success probability by~$\times$25 over reusing the heuristic threshold across attempts.
 
 However, our survey finds that only two device families allow setting a numeric match threshold, and none publishes the error-rate functions required to optimize. We therefore propose that manufacturers expose both, so integrators can deploy optimal mechanisms.
+
+\section*{Acknowledgments}
+This work was supported in part by research grants from Avalanche Foundation and from the Initiative for Cryptocurrencies and Contracts (IC3).
 {
 \raggedright
 \emergencystretch=3em
@@ -1706,9 +1718,517 @@ However, our survey finds that only two device families allow setting a numeric 
   \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z
   \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9
   \do\/\do\-\do\.\do\_\do\?\do\&\do\=\do\#}
-\bibliographystyle{IEEEtran}
-\bibliography{main}
-}
+% Bibliography inlined from main.bib (generated .bbl, IEEEtran style)
+% Generated by IEEEtran.bst, version: 1.12 (2007/01/11)
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@samestyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
+\providecommand{\BIBentryALTinterwordstretchfactor}{4}
+\providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand{\BIBforeignlanguage}[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+\providecommand{\BIBdecl}{\relax}
+\BIBdecl
+
+\bibitem{most_smartphones_biometric}
+\BIBentryALTinterwordspacing
+A.~Mascellino. (2022) Cisco report: 81 percent of all smartphones have
+  biometrics enabled. Biometric Update. Biometric Update. [Online]. Available:
+  \url{https://www.biometricupdate.com/202211/cisco-report-81-percent-of-all-smartphones-have-biometrics-enabled}
+\BIBentrySTDinterwordspacing
+
+\bibitem{financial_biometric}
+\BIBentryALTinterwordspacing
+{OLOID}, ``Biometrics by the numbers: Trends, adoption \& challenges,'' OLOID,
+  2026. [Online]. Available:
+  \url{https://www.oloid.com/blog/biometrics-by-the-numbers-a-deep-dive-into-trends-adoption-and-challenges}
+\BIBentrySTDinterwordspacing
+
+\bibitem{biometric_importance}
+S.~Phadke, ``The importance of a biometric authentication system,'' \emph{The
+  SIJ Transactions on Computer Science Engineering \& its Applications (CSEA)},
+  vol.~1, no.~4, pp. 128--132, 2013.
+
+\bibitem{Anil1997}
+A.~Jain, L.~Hong, and R.~Bolle, ``On-line fingerprint verification,''
+  \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  vol.~19, no.~4, pp. 302--314, 1997.
+
+\bibitem{prabhakar2003}
+S.~Prabhakar, S.~Pankanti, and A.~Jain, ``Biometric recognition: security and
+  privacy concerns,'' \emph{IEEE Security \& Privacy}, vol.~1, no.~2, pp.
+  33--42, 2003.
+
+\bibitem{Cappelli2006}
+R.~Cappelli, D.~Maio, D.~Maltoni, J.~Wayman, and A.~Jain, ``Performance
+  evaluation of fingerprint verification systems,'' \emph{IEEE Transactions on
+  Pattern Analysis and Machine Intelligence}, vol.~28, no.~1, pp. 3--18, 2006.
+
+\bibitem{sarkar2020}
+A.~Sarkar and B.~K. Singh, ``A review on performance, security and various
+  biometric template protection schemes for biometric authentication systems,''
+  \emph{Multimedia Tools and Applications}, vol.~79, no.~37, pp.
+  27\,721--27\,776, 2020.
+
+\bibitem{maram2024}
+\BIBentryALTinterwordspacing
+D.~Maram, M.~Kelkar, and I.~Eyal, ``Interactive multi-credential
+  authentication,'' in \emph{Proceedings of the 2024 on ACM SIGSAC Conference
+  on Computer and Communications Security}, ser. CCS '24.\hskip 1em plus 0.5em
+  minus 0.4em\relax New York, NY, USA: Association for Computing Machinery,
+  2024, p. 408–422. [Online]. Available:
+  \url{https://doi.org/10.1145/3658644.3670378}
+\BIBentrySTDinterwordspacing
+
+\bibitem{mouallem2024}
+\BIBentryALTinterwordspacing
+M.~Mouallem and I.~Eyal, ``Asynchronous authentication,'' in \emph{Proceedings
+  of the 2024 on ACM SIGSAC Conference on Computer and Communications
+  Security}, ser. CCS '24.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY,
+  USA: Association for Computing Machinery, 2024, p. 3257–3271. [Online].
+  Available: \url{https://doi.org/10.1145/3658644.3670328}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Eyal2021}
+\BIBentryALTinterwordspacing
+I.~Eyal, ``{On Cryptocurrency Wallet Design},'' in \emph{3rd International
+  Conference on Blockchain Economics, Security and Protocols (Tokenomics
+  2021)}, ser. Open Access Series in Informatics (OASIcs), V.~Gramoli,
+  H.~Halaburda, and R.~Pass, Eds., vol.~97.\hskip 1em plus 0.5em minus
+  0.4em\relax Dagstuhl, Germany: Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r
+  Informatik, 2022, pp. 4:1--4:16. [Online]. Available:
+  \url{https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.Tokenomics.2021.4}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Abhishek2013}
+K.~Abhishek, S.~Roshan, P.~Kumar, and R.~Ranjan, ``A comprehensive study on
+  multifactor authentication schemes,'' in \emph{Advances in Computing and
+  Information Technology}, N.~Meghanathan, D.~Nagamalai, and N.~Chaki,
+  Eds.\hskip 1em plus 0.5em minus 0.4em\relax Berlin, Heidelberg: Springer
+  Berlin Heidelberg, 2013, pp. 561--568.
+
+\bibitem{LivDet2015}
+V.~Mura, L.~Ghiani, G.~L. Marcialis, F.~Roli, D.~A. Yambay, and S.~A.
+  Schuckers, ``Livdet 2015 fingerprint liveness detection competition 2015,''
+  in \emph{2015 IEEE 7th International Conference on Biometrics Theory,
+  Applications and Systems (BTAS)}, 2015, pp. 1--6.
+
+\bibitem{LivDet2013}
+L.~Ghiani, D.~Yambay, V.~Mura, S.~Tocco, G.~L. Marcialis, F.~Roli, and
+  S.~Schuckcrs, ``Livdet 2013 fingerprint liveness detection competition
+  2013,'' in \emph{2013 International Conference on Biometrics (ICB)}, 2013,
+  pp. 1--6.
+
+\bibitem{LivDet2011}
+D.~Yambay, L.~Ghiani, P.~Denti, G.~L. Marcialis, F.~Roli, and S.~Schuckers,
+  ``Livdet 2011 — fingerprint liveness detection competition 2011,'' in
+  \emph{2012 5th IAPR International Conference on Biometrics (ICB)}, 2012, pp.
+  208--215.
+
+\bibitem{LivDet2009}
+G.~L. Marcialis, A.~Lewicke, B.~Tan, P.~Coli, D.~Grimberg, A.~Congiu, A.~Tidu,
+  F.~Roli, and S.~Schuckers, ``First international fingerprint liveness
+  detection competition---livdet 2009,'' in \emph{Image Analysis and Processing
+  -- ICIAP 2009}, P.~Foggia, C.~Sansone, and M.~Vento, Eds.\hskip 1em plus
+  0.5em minus 0.4em\relax Berlin, Heidelberg: Springer Berlin Heidelberg, 2009,
+  pp. 12--23.
+
+\bibitem{sourceafis}
+R.~Vazan, ``{SourceAFIS: A Fingerprint Recognition Algorithm},''
+  \url{https://sourceafis.machinezoo.com}, 2018.
+
+\bibitem{google_passkeys_2023}
+\BIBentryALTinterwordspacing
+{Shruti Kulkarni, Jeroen Kemperman}. (2023) Beyond the password: Google
+  workspace brings a major security innovation to customers with passkeys.
+  Google Workspace. [Online]. Available:
+  \url{https://workspace.google.com/blog/product-announcements/major-security-innovation-passkeys}
+\BIBentrySTDinterwordspacing
+
+\bibitem{biocred_fixed_threshold}
+\BIBentryALTinterwordspacing
+W.~Verheyen, T.~Van~Hamme, S.~Joos, D.~Preuveneers, and W.~Joosen, ``Beware the
+  doppelg{\"a}nger: Attacks against adaptive thresholds in facial recognition
+  systems,'' in \emph{Proceedings of the 18th International Conference on
+  Availability, Reliability and Security}, ser. ARES '23.\hskip 1em plus 0.5em
+  minus 0.4em\relax New York, NY, USA: Association for Computing Machinery,
+  2023. [Online]. Available: \url{https://doi.org/10.1145/3600160.3600179}
+\BIBentrySTDinterwordspacing
+
+\bibitem{apple_biometric}
+\BIBentryALTinterwordspacing
+{Apple Inc.}, ``Optic id, face id, touch id, passcodes and passwords,'' 2024,
+  apple Platform Security. [Online]. Available:
+  \url{https://support.apple.com/en-sg/guide/security/sec9479035f1/web}
+\BIBentrySTDinterwordspacing
+
+\bibitem{samsung_biometric}
+\BIBentryALTinterwordspacing
+{Samsung Electronics}, ``How to troubleshoot fingerprint recognition issues on
+  your galaxy device,'' 2026, samsung Support. [Online]. Available:
+  \url{https://www.samsung.com/us/support/troubleshoot/TSG10004512/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{password1979}
+\BIBentryALTinterwordspacing
+R.~Morris and K.~Thompson, ``Password security: a case history,'' \emph{Commun.
+  ACM}, vol.~22, no.~11, p. 594–597, Nov. 1979. [Online]. Available:
+  \url{https://doi.org/10.1145/359168.359172}
+\BIBentrySTDinterwordspacing
+
+\bibitem{otp2017}
+\BIBentryALTinterwordspacing
+E.~Reisinger, L.~Genthner, J.~Kerssemakers, P.~Kensche, S.~Borufka, A.~Jugold,
+  A.~Kling, M.~Prinz, I.~Scholz, G.~Zipprich, R.~Eils, C.~Lawerenz, and
+  J.~Eils, ``Otp: An automatized system for managing and processing ngs data,''
+  \emph{Journal of Biotechnology}, vol. 261, pp. 53--62, 2017, bioinformatics
+  Solutions for Big Data Analysis in Life Sciences presented by the German
+  Network for Bioinformatics Infrastructure. [Online]. Available:
+  \url{https://www.sciencedirect.com/science/article/pii/S0168165617315924}
+\BIBentrySTDinterwordspacing
+
+\bibitem{FIDO2021}
+\BIBentryALTinterwordspacing
+S.~M.~R. Security) and N.~F. (HYPR), ``Fido alliance white paper: Choosing fido
+  authenticators for enterprise use cases,'' Technical Report, FIDO Alliance,
+  2022. [Online]. Available:
+  \url{https://fidoalliance.org/wp-content/uploads/2021/09/FIDO-White-Paper-Choosing-FIDO-Authenticators-for-Enterprise-Use-Cases.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{anil2004}
+A.~Jain, A.~Ross, and S.~Prabhakar, ``An introduction to biometric
+  recognition,'' \emph{IEEE Transactions on Circuits and Systems for Video
+  Technology}, vol.~14, no.~1, pp. 4--20, 2004.
+
+\bibitem{Maio2002}
+D.~Maio, D.~Maltoni, R.~Cappelli, J.~Wayman, and A.~Jain, ``Fvc2000:
+  fingerprint verification competition,'' \emph{IEEE Transactions on Pattern
+  Analysis and Machine Intelligence}, vol.~24, no.~3, pp. 402--412, 2002.
+
+\bibitem{hong1998}
+L.~Hong and A.~Jain, ``Integrating faces and fingerprints for personal
+  identification,'' \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, vol.~20, no.~12, pp. 1295--1307, 1998.
+
+\bibitem{MattBishop2004}
+M.~Bishop, \emph{Introduction to Computer Security}.\hskip 1em plus 0.5em minus
+  0.4em\relax Addison-Wesley Professional, 2004.
+
+\bibitem{schneider_auth_people}
+F.~B. Schneider, ``Authentication for people (draft textbook chapter),''
+  \url{https://www.cs.cornell.edu/fbs/publications/chptr.AuthPeople.pdf}, 2009,
+  retrieved October 2022.
+
+\bibitem{max_score2009}
+\BIBentryALTinterwordspacing
+T.~Uz, G.~Bebis, A.~Erol, and S.~Prabhakar, ``Minutiae-based template synthesis
+  and matching for fingerprint authentication,'' \emph{Computer Vision and
+  Image Understanding}, vol. 113, no.~9, pp. 979--992, 2009. [Online].
+  Available:
+  \url{https://www.sciencedirect.com/science/article/pii/S1077314209000794}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Slob2005}
+S.~Ribaric and I.~Fratric, ``A biometric identification system based on
+  eigenpalm and eigenfinger features,'' \emph{IEEE Transactions on Pattern
+  Analysis and Machine Intelligence}, vol.~27, no.~11, pp. 1698--1709, 2005.
+
+\bibitem{Massey1951}
+F.~J. Massey, Jr., ``The {Kolmogorov--Smirnov} test for goodness of fit,''
+  \emph{Journal of the American Statistical Association}, vol.~46, no. 253, pp.
+  68--78, 1951.
+
+\bibitem{Mendelson1997}
+E.~Mendelson, \emph{Introduction to Mathematical Logic}, 4th~ed.\hskip 1em plus
+  0.5em minus 0.4em\relax Chapman \& Hall, 1997.
+
+\bibitem{Chen2023BrutePrint}
+\BIBentryALTinterwordspacing
+Y.~Chen and Y.~He, ``{BrutePrint}: Expose smartphone fingerprint authentication
+  to brute-force attack,'' \emph{arXiv preprint arXiv:2305.10791}, 2023.
+  [Online]. Available: \url{https://arxiv.org/abs/2305.10791}
+\BIBentrySTDinterwordspacing
+
+\bibitem{typical_aut_attempts}
+\BIBentryALTinterwordspacing
+B.~Huston. (2026, Apr.) Rethinking account lockouts: Why 15 minutes isn't a
+  strategy. MSI State of Security. [Online]. Available:
+  \url{https://stateofsecurity.com/rethinking-account-lockouts-why-15-minutes-isnt-a-strategy/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Bringer2018PrivateByDesign}
+\BIBentryALTinterwordspacing
+J.~Bringer, H.~Chabanne, D.~Le~M{\'e}tayer, and R.~Lescuyer, ``Biometric
+  systems private by design: Reasoning about privacy properties of biometric
+  system architectures,'' \emph{Transactions on Data Privacy}, vol.~11, pp.
+  111--137, 2018. [Online]. Available:
+  \url{https://www.tdp.cat/issues16/tdp.a274a17.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{FIDOPrivacyPrinciples}
+{FIDO Alliance}, ``{FIDO} alliance privacy principles,''
+  \url{https://fidoalliance.org/fido-authentication-2/privacy-principles/},
+  principle 6. Accessed 2 November 2026.
+
+\bibitem{zkteco_threshold_manual}
+{ZKTeco}, ``Palm attendance terminal user manual: Match threshold
+  configuration,''
+  \url{https://zkteco.eu/sites/default/files/content/downloads/4.3-inch-touch-screen-palm-attendance-terminal-user-manual_zkteco.pdf},
+  2026.
+
+\bibitem{zkteco_speedface_v5l}
+------, ``{SpeedFace-V5L} access control terminal user manual,''
+  \url{https://www.manualslib.com/manual/1868192/Zkteco-Speedface-V5l.html?page=31},
+  2026, sole source for the 55--120 face threshold range; see p.~31.
+
+\bibitem{zkteco_terminal_manual}
+------, ``2.4-inch {TFT} series access control terminal user manual,''
+  \url{https://www.zkteco.me/download-file/1084}, 2026.
+
+\bibitem{hikvision_dsk1t342}
+{Hikvision}, ``{DS-K1T342} series face recognition terminal user manual,''
+  \url{https://enpinfo.hikvision.com/hkwsen/unzip/20260415170733_50405_doc/},
+  2026, threshold configurability was confirmed by direct inspection of the
+  device. The terminal qualifies as self-deciding only in Terminal
+  Authentication Mode; in Reader Authentication Mode the decision is delegated
+  to an upstream access controller.
+
+\bibitem{hikvision_isapi}
+------, ``{ISAPI} developer reference: Access control,''
+  \url{https://tpp.hikvision.com/Wiki/ISAPI/Access\%20Control\%20on\%20Person/GUID-C9A13022-0979-412F-9AA1-7485B48D1C0B.html},
+  2026, programmatic configuration interface exposing the matching threshold
+  parameters for fleet deployment.
+
+\bibitem{cmitech_ef45}
+{CMITech}, ``{EF-45} series dual iris and face recognition device data sheet,''
+  \url{https://www.cmi-tech.com/wp-content/uploads/2020/05/cmitech-data_sheet-ef-45-vFINAL-003.pdf},
+  2020, covers the {EF-45}, {EF-45N}, {EF-45NC} and {EF-45}~{AC} variants.
+  Adjustable iris algorithm threshold over {FMR} $10^{-5}$ to $10^{-14}$ at
+  {FNMR} $10^{-6}$, default $10^{-8}$. All iris encoding and matching executes
+  on the internal {ARM} mainboard, so the error-rate target is applied without
+  exposing the match-score scale. Vendor: \url{https://cmi-tech.com/}.
+
+\bibitem{idemia_morphoaccess_sigma}
+{IDEMIA}, ``{MorphoAccess} {SIGMA} series installation guide,''
+  \url{https://cdn.adiglobaldistribution.us/pim/Original/10046/Upload_0M-293638856_AssemblyInstructions.pdf},
+  2020.
+
+\bibitem{idemia_sigma_lite}
+------, ``{MorphoAccess} {SIGMA} lite series installation guide,''
+  \url{https://www.turnstiles.us/wp-content/uploads/2019/12/entrapass-morpho-access-sigma-lite-installation-guide.pdf},
+  2019.
+
+\bibitem{grow_r307}
+{Hangzhou Grow Technology}, ``{R307} optical fingerprint module,''
+  \url{https://cdn-learn.adafruit.com/downloads/pdf/adafruit-optical-fingerprint-sensor.pdf},
+  2019, security level 1--5 via \texttt{SetSysPara} parameter~5, readable via
+  \texttt{ReadSysPara}; Match and Search responses return a match score.
+  Vendor: \url{https://en.hzgrow.com/}. Distributor-hosted documentation.
+
+\bibitem{grow_r503}
+------, ``{R503} fingerprint module user manual,''
+  \url{https://cdn-shop.adafruit.com/product-files/4651/4651_R503+fingerprint+module+user+manual.pdf},
+  2019, five security grades; level~1 yields the highest {FAR} and lowest
+  {FRR}, level~5 the reverse. No published error-rate mapping per level.
+  Vendor: \url{https://en.hzgrow.com/}. Distributor-hosted copy.
+
+\bibitem{grow_r502a}
+------, ``{R502-A} fingerprint module user manual,''
+  \url{https://en.hzgrow.com/product_detail/7.html}, 2020, same protocol family
+  and 1--5 security level as the {R503}. Manual mirror:
+  \url{http://myosuploads3.banggood.com/products/20200617/20200617011758R502-Afingerprintmoduleusermanual.pdf}.
+
+\bibitem{dfrobot_id809}
+{DFRobot}, ``{SEN0348} capacitive fingerprint sensor ({ID809}),''
+  \url{https://wiki.dfrobot.com/sen0348/}, 2026, \texttt{setSecurityLevel(1-5)}
+  and \texttt{getSecurityLevel()}; \texttt{search()} and \texttt{verify()}
+  return a matched identifier or zero, with no match score. Library:
+  \url{https://github.com/DFRobot/DFRobot_ID809}.
+
+\bibitem{nitgen_nac3000}
+{NITGEN}, ``{NAC-3000} fingerprint access control terminal user manual,
+  rev.~h,''
+  \url{http://www.nitgen.com/admin/cs_center/fileupload/EN\%20NAC-3000\%20Terminal\%20User\%20Manual\%20DC1-0036A\%20Rev\%20H.pdf},
+  2018, security level 1--9, set independently for 1:1 and 1:N modes; defaults
+  1:N${}={}$8 and 1:1${}={}$5.
+
+\bibitem{nitgen_fim5360}
+------, ``{FIM5360} standalone fingerprint module data sheet, v1.04,''
+  \url{http://www.nitgen.com/admin/cs_center/fileupload/FIM5360_DataSheet_v1.04.pdf},
+  2017, changeable per-user verification security level. Mirror:
+  \url{https://cdn.sparkfun.com/datasheets/Sensors/Biometric/FIM5360_DataSheet_v1.04.pdf}.
+  Series overview covering {FIM6060}, {FIM5260} and {FIM4060}:
+  \url{https://www.ravirajtech.com/FIM-fingerprint-module-series.html}.
+
+\bibitem{virdi_ac7000}
+{Union Community (ViRDI)}, ``{AC-7000} face and fingerprint terminal user
+  guide,''
+  \url{https://www.intesiscon.com/ficheros/manuales-tecnicos/143-terminaldePresenciaAccesos-Virdi-AC7000l.pdf},
+  2020, ``Authentication level'' displayed 1--9, with independent 1:1 and 1:N
+  settings. Specifications:
+  \url{https://www.visiotechsecurity.com/en/products/access-controls/virdi/terminals/ac7000-detail}.
+
+\bibitem{realsense_id}
+{RealSense}, ``{RealSense} {ID} {F450}/{F455} datasheet,''
+  \url{https://realsenseai.com/wp-content/uploads/2025/12/RealSense_ID_F45X-Datasheet-Dec-2025.pdf},
+  2025, \texttt{SecurityLevel} High/Medium/Low in \texttt{DeviceConfig}; the
+  finer \texttt{MatcherConfidenceLevel} control was removed in a subsequent
+  {SDK} release. Product:
+  \url{https://www.realsenseai.com/products/realsense-id/}.
+
+\bibitem{suprema_biostation3}
+{Suprema}, ``{BioStation}~3 user guide, v1.02,''
+  \url{https://supremainc.com/uploadfiles/Technical_Resources/BioStation\%203_UG_1.02_EN_230704.0.pdf},
+  2023, ``Security Level'' applies to 1:N authentication only; no numeric field
+  and no enumerated scale. Settings reference:
+  \url{https://docs.supremainc.com/en/platform/biostar_x/settings-device-details-auth}.
+
+\bibitem{suprema_facestationf2}
+------, ``{FaceStation}~{F2} user guide, v1.10,''
+  \url{https://www.supremainc.com/uploadfiles/Technical_Resources/FaceStation\%20F2_ODB_UG_1.10_EN_240110.0.pdf},
+  2024, ``Security Level'' for 1:N matching; vendor recommends leaving face
+  detection settings at default. Settings reference:
+  \url{https://docs.supremainc.com/en/device/facestation_f2/authentication}.
+
+\bibitem{suprema_uf_protocol}
+------, ``{SFM} series {UF} protocol manual,''
+  \url{https://sfm.supremainc.com/documents/UF_Protocol_Manual/}, 2026,
+  documents \texttt{UF\_SetSecurityLevel} and \texttt{UF\_GetSecurityLevel},
+  which operate per enrolled user rather than device-wide. The full {SDK}
+  manual requires partner registration.
+
+\bibitem{suprema_sfm5500}
+------, ``{SFM5500} standalone fingerprint access module,''
+  \url{https://github.com/supremainc/sfmdev/blob/master/docs/products/SFM5500.md},
+  2026.
+
+\bibitem{adhtech_gt521f}
+{ADH-Tech}, ``{GT-521F} series fingerprint module datasheet, {V1.6},''
+  \url{https://www.adh-tech.com.tw/files/GT-521F\%20Series_datasheet_V1.6.pdf},
+  2019, covers the {GT-521F32} (200 templates) and {GT-521F52} (3,000
+  templates). No security-level command in the protocol; Verify and Identify
+  return a verdict only, with no match score. Hookup guide:
+  \url{https://learn.sparkfun.com/tutorials/fingerprint-scanner-gt-521fxx-hookup-guide/all}.
+
+\bibitem{fpc_bmlite}
+{Fingerprint Cards AB}, ``{FPC} {BM-Lite} {SafeTouch} product specification,''
+  \url{https://www.mouser.com/datasheet/2/1147/Fingerprint_SPC26627_3_BM_LITE_Safetouch_product_s-3359761.pdf},
+  2021, capacitive sensor with embedded processor and local match engine, up to
+  50 templates on-module. No security-level command appears in the public
+  command reference; \texttt{identify} returns a match result and template
+  identifier with no score. Vendor:
+  \url{https://www.fpc.com/products/fingerprints/fingerprint-systems/bm-lite/}.
+
+\bibitem{iritech_irishield}
+{IriTech}, ``{IriShield} {MK} 2120{UL} product brochure,''
+  \url{https://iritech.com/wp-content/uploads/2022/03/IriShield-MK-2120UL-Brochure.pdf},
+  2022, iris capture, recognition, key generation, encryption and digital
+  signature all execute on-board. No threshold or security-level parameter is
+  publicly documented; the {SDK} documentation requires a developer account.
+  {STQC} certified for {UIDAI}/Aadhaar authentication.
+
+\bibitem{mofiria_fvau4st}
+{mofiria}, ``{FVA-U4ST} {USB}-connected finger vein authentication unit,''
+  \url{https://www.mofiria.com/wp/wp-content/uploads/2022/11/FVA-U4ST_22_11_24E.pdf},
+  2022, patented reflective dispersion method; the datasheet states the unit
+  includes an authentication (matching) feature. No threshold parameter is
+  publicly documented; configuration is {SDK}-level and licensed. Product page:
+  \url{https://www.mofiria.com/en/product-2/}.
+
+\bibitem{irisid_icam7000}
+{Iris ID}, ``{iCAM7000} series user guide,''
+  \url{https://irisid.com/download/documentation/iData-EAC/iCAM7000\%20Series\%20User\%20Guide_new.pdf},
+  2013, on-device matching is one of three selectable operational modes; the
+  alternatives process iris data on a {PC} workstation or an {ICU7000-2}
+  controller. The {iCAM7} series is listed as discontinued:
+  \url{https://www.irisid.com/productssolutions/hardwareproducts/icam7-series-2/}.
+
+\bibitem{fujitsu_idmatch}
+{Fujitsu}, ``White paper: {PalmSecure} {ID} match,''
+  \url{https://sp.ts.fujitsu.com/dmsp/Publications/public/wp-PalmSecure-ID-Match.pdf},
+  2015, comparison of the template held on the user's card with the presented
+  palm takes place directly in the terminal. No threshold or security-level
+  parameter appears in public material. Fujitsu notes that solution logic may
+  run on the terminal or, partially or completely, on the host depending on the
+  deployment architecture. Product page:
+  \url{https://www.fujitsu.com/my/solutions/business-technology/security/palmsecure/id-match/}.
+
+\bibitem{invixium_ixm}
+{Invixium}, ``Understanding the device security feature in {IXM} {WEB},''
+  \url{https://www.invixium.com/wp-content/uploads/2021/03/Understanding-the-Device-Security-feature-in-IXM-WEB.pdf},
+  2021, covers the {IXM} {TITAN}, {TOUCH}~2 and {TFACE} multimodal terminals,
+  which match on-device. No numeric matching threshold or discrete security
+  level was located. Vendor: \url{https://www.invixium.com/}.
+
+\bibitem{hid_digitalpersona4500}
+{HID Global}, ``{HID} {DigitalPersona} 4500 fingerprint reader datasheet,''
+  \url{https://www.dpsdk.jp/documents/202103\%20DS\%20En\%20U.are.U\%204500\%20Reader.pdf},
+  2021.
+
+\bibitem{hid_uareu_sdk}
+------, ``{U.are.U} {SDK} developer guide,''
+  \url{https://descargas.diprotec.cl/contenido/drivers/Digital-Persona/UAreU-4500/U.are.U_SDK_Developer_Guide.pdf},
+  2019, the vendor original is gated.
+
+\bibitem{secugen_hamsterpro20}
+{SecuGen}, ``Hamster pro 20 ({HU20}) fingerprint reader datasheet,''
+  \url{https://www.cardlogix.com/wp-content/uploads/SecuGen-Hamster-Pro-20-fingerprint-scanner-hu20-a-datasheet.pdf},
+  2021.
+
+\bibitem{secugen_fdx_sdk}
+------, ``{FDx} {SDK} pro for windows programming manual,''
+  \url{https://www.ravirajtech.com/downloads/FDx-SDK-Pro-for-Windows-secugen/FDx-SDK-Pro-for-Windows-v3.54/FDx\%20SDK\%20Pro\%20for\%20Windows\%20v3.54/Documents/FDxSDK-Pro-Programming-Manual-Windows-SG1-0030A-013.pdf},
+  2020.
+
+\bibitem{suprema_biominislim2}
+{Suprema}, ``{BioMini} slim~2 fingerprint scanner datasheet,''
+  \url{https://www.biometricsupply.com/brochures/suprema-biomini-slim-2.pdf},
+  2020.
+
+\bibitem{zkteco_slk20r}
+{ZKTeco}, ``{SLK20R} fingerprint reader datasheet,''
+  \url{https://zkteco.eu/sites/default/files/content/downloads/slk20r_data_sheet.pdf},
+  2021.
+
+\bibitem{mantra_mfs100}
+{Mantra Softech}, ``{MFS100} fingerprint scanner datasheet,''
+  \url{https://media.radiumbox.com/public/images/mantra-mfs100-datasheet.pdf},
+  2020.
+
+\bibitem{fujitsu_fproplus}
+{Fujitsu Frontech}, ``{PalmSecure}-{F} {Pro}+ data sheet,''
+  \url{https://info.archives.global.fujitsu/jp/group/frontech/en/documents/solutions/business-technology/security/palmsecure/F-ProPlus_data_sheet_20250606.pdf},
+  2025.
+
+\bibitem{hitachi_h1}
+{Hitachi}, ``Finger vein {ID} scanner {H-1} data sheet,''
+  \url{https://digitalsecurity.hitachi.eu/wp-content/uploads/2017/06/FVID-Scanner-H1-Data-Sheet.pdf},
+  2017.
+
+\bibitem{cmitech_bmt20}
+{CMITech}, ``{BMT-20} binocular dual iris imager data sheet,''
+  \url{https://www.cmi-tech.com/wp-content/uploads/2018/06/cmitech-data_sheet-bmt-20-2019.pdf},
+  2019.
+
+\bibitem{dfrobot_sen0626}
+{DFRobot}, ``{SEN0626} gravity offline edge {AI} gesture and face detection
+  sensor,''
+  \url{https://wiki.dfrobot.com/SKU_SEN0626_Gesture_and_Face_Detection_Module},
+  2026.
+
+\end{thebibliography}
 
 \appendices
 
@@ -1744,10 +2264,10 @@ However, our survey finds that only two device families allow setting a numeric 
     legend style={draw=black, fill=white}
 ]
 \addplot[blue, thick, mark=none, const plot]
-table [x=s, y=PU_case1] {figs/fig_uniform/uniform_three_cases.txt};
+table [x=s, y=PU_case1] {uniform_three_cases.txt};
 \addlegendentry{User}
 \addplot[red, thick, mark=none, const plot]
-table [x=s, y=PA_case1] {figs/fig_uniform/uniform_three_cases.txt};
+table [x=s, y=PA_case1] {uniform_three_cases.txt};
 \addlegendentry{Attacker}
 \end{axis}
 \end{tikzpicture}
@@ -1764,9 +2284,9 @@ table [x=s, y=PA_case1] {figs/fig_uniform/uniform_three_cases.txt};
     xticklabels={$0$,$u_1$,$a_1$,$a_2$,$u_2$}
 ]
 \addplot[blue, thick, mark=none, const plot]
-table [x=s, y=PU_case2] {figs/fig_uniform/uniform_three_cases.txt};
+table [x=s, y=PU_case2] {uniform_three_cases.txt};
 \addplot[red, thick, mark=none, const plot]
-table [x=s, y=PA_case2] {figs/fig_uniform/uniform_three_cases.txt};
+table [x=s, y=PA_case2] {uniform_three_cases.txt};
 \end{axis}
 \end{tikzpicture}
 \caption{The attacker range lies within the user range.}
@@ -1783,9 +2303,9 @@ table [x=s, y=PA_case2] {figs/fig_uniform/uniform_three_cases.txt};
     xticklabels={$0$,$a_1$,$u_1$,$a_2$,$u_2$}
 ]
 \addplot[blue, thick, mark=none, const plot]
-table [x=s, y=PU_case3] {figs/fig_uniform/uniform_three_cases.txt};
+table [x=s, y=PU_case3] {uniform_three_cases.txt};
 \addplot[red, thick, mark=none, const plot]
-table [x=s, y=PA_case3] {figs/fig_uniform/uniform_three_cases.txt};
+table [x=s, y=PA_case3] {uniform_three_cases.txt};
 \end{axis}
 \end{tikzpicture}
 \caption{Partial overlap of the distributions.}
@@ -1910,7 +2430,7 @@ The optimum shows that a wider attacker distribution, meaning a larger~$(a_2 - a
 ]
 
 \addplot[thick, myPurple, mark=none]
-table [x=s, y=safe] {figs/fig_uniform/success_uniform_data.txt};
+table [x=s, y=safe] {success_uniform_data.txt};
 
 \addlegendentry{$P_{\mathrm{success}}(t)$}
 
@@ -1946,27 +2466,27 @@ table [x=s, y=safe] {figs/fig_uniform/success_uniform_data.txt};
 ]
 
 \addplot[thick, myPurple, mark=none]
-table [x=FRR, y=FAR] {figs/fig_uniform/success_uniform_data.txt};
+table [x=FRR, y=FAR] {success_uniform_data.txt};
 \addlegendentry{Asymmetric Curve}
 
 \addplot[thick, dashed, black, mark=none]
-table [x=FRR_sym, y=FAR_sym] {figs/fig_uniform/success_uniform_data.txt};
+table [x=FRR_sym, y=FAR_sym] {success_uniform_data.txt};
 \addlegendentry{Symmetric Curve}
 
 \addplot[only marks, mark=*, mark size=1.3pt, blue]
-table [x=FRR_opt, y=FAR_opt] {figs/fig_uniform/success_uniform_data.txt};
+table [x=FRR_opt, y=FAR_opt] {success_uniform_data.txt};
 \addlegendentry{Optimal Point}
 
 \addplot[only marks, mark=*, mark size=1.3pt, red]
-table [x=FRR_eer, y=FAR_eer] {figs/fig_uniform/success_uniform_data.txt};
+table [x=FRR_eer, y=FAR_eer] {success_uniform_data.txt};
 \addlegendentry{\EER Point}
 
 \addplot[only marks, mark=*, mark size=1.3pt, blue]
-table [x=FRR_opt_sym, y=FAR_opt_sym] {figs/fig_uniform/success_uniform_data.txt};
+table [x=FRR_opt_sym, y=FAR_opt_sym] {success_uniform_data.txt};
 
 
 \addplot[only marks, mark=*, mark size=1.3pt, red]
-table [x=FRR_eer_sym, y=FAR_eer_sym] {figs/fig_uniform/success_uniform_data.txt};
+table [x=FRR_eer_sym, y=FAR_eer_sym] {success_uniform_data.txt};
 
 \end{axis}
 \end{tikzpicture}
@@ -2163,7 +2683,7 @@ we calculate the~\EER point and show that the optimal operating point $t_{\text{
 }
 
 % Read the points file
-\pgfplotstableread{figs/fig_1continuous_1discrete/mechanism_1dis_1con_success_points.txt}{\successpoints}
+\pgfplotstableread{mechanism_1dis_1con_success_points.txt}{\successpoints}
 
 % Extract OR values
 \pgfplotstablegetelem{0}{P_opt_or}\of{\successpoints}
@@ -2194,18 +2714,18 @@ we calculate the~\EER point and show that the optimal operating point $t_{\text{
 ]
 
 \addplot[thick, myOrange, mark=none]
-table [x=T, y=P_or] {figs/fig_1continuous_1discrete/mechanism_1dis_1con_success_data.txt};
+table [x=T, y=P_or] {mechanism_1dis_1con_success_data.txt};
 \addlegendentry{$P_{\mathrm{success}}^{\mathrm{OR}}(t)$}
 
 \addlegendimage{thick, blue, mark=none}
 \addlegendentry{$P_{\mathrm{success}}^{\mathrm{AND}}(t)$}
 
 \addplot[only marks, mark=square*, mark size=1.3pt, myGreen]
-table [x=T_eer, y=P_or_eer] {figs/fig_1continuous_1discrete/mechanism_1dis_1con_success_points.txt};
+table [x=T_eer, y=P_or_eer] {mechanism_1dis_1con_success_points.txt};
 \addlegendentry{\EER}
 
 \addplot[only marks, mark=*, mark size=1.5pt, black]
-table [x=T_opt_or, y=P_opt_or] {figs/fig_1continuous_1discrete/mechanism_1dis_1con_success_points.txt};
+table [x=T_opt_or, y=P_opt_or] {mechanism_1dis_1con_success_points.txt};
 \addlegendentry{Optimal point}
 
 \end{axis}
@@ -2228,13 +2748,13 @@ table [x=T_opt_or, y=P_opt_or] {figs/fig_1continuous_1discrete/mechanism_1dis_1c
 ]
 
 \addplot[thick, blue, mark=none]
-table [x=T, y=P_and] {figs/fig_1continuous_1discrete/mechanism_1dis_1con_success_data.txt};
+table [x=T, y=P_and] {mechanism_1dis_1con_success_data.txt};
 
 \addplot[only marks, mark=square*, mark size=1.3pt, myGreen]
-table [x=T_eer, y=P_and_eer] {figs/fig_1continuous_1discrete/mechanism_1dis_1con_success_points.txt};
+table [x=T_eer, y=P_and_eer] {mechanism_1dis_1con_success_points.txt};
 
 \addplot[only marks, mark=*, mark size=1.5pt, black]
-table [x=T_opt_and, y=P_opt_and] {figs/fig_1continuous_1discrete/mechanism_1dis_1con_success_points.txt};
+table [x=T_opt_and, y=P_opt_and] {mechanism_1dis_1con_success_points.txt};
 
 \end{axis}
 \end{tikzpicture}

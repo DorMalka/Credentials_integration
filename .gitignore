@@ -30,3 +30,4 @@
 .vscode/
 *.csv
 *venv
+arXiv_submission/*.txt
