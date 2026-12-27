@@ -292,7 +292,7 @@ A credential may correspond to secret data, such as a password or one time passw
 Passwords, OTPs and security keys are credential types evaluated according to a perfect match criterion, namely, atomic credentials.
 \begin{definition} (Atomic Credential)~For an atomic credential the allocation function~$\textit{allocate}_P(i)$ randomly draws the state probabilities of the credential, namely~$P_{\text{safe}}$, $P_{\text{loss}}$, $P_{\text{leak}}$ and~$P_{\text{stolen}}$.
 \end{definition}
-When a principal~$P$ presents an atomic credential~$c_i$, the presentation function outputs~1 with probability~$P_{\text{safe}} + P_{\text{leak}}$ when allocated to the user and 0 with probability~$P_{\text{leak}} + P_{\text{stolen}}$ when allocated to the attacker.
+When a principal~$P$ presents an atomic credential~$c_i$, the presentation function outputs~1 with probability~$P_{\text{safe}} + P_{\text{leak}}$ when allocated to the user and 1 with probability~$P_{\text{leak}} + P_{\text{stolen}}$ when allocated to the attacker.
 \subsubsection*{3.2.2}\label{sec:3.2.2}
 Alternatively, a credential may correspond to a biometric property, such as a fingerprint or face. The biometric sensor evaluates a measurement of the biometric property and produces a score~$s$. The user distribution~$f_U(s)$ denotes the score distribution of samples from the user, whereas the attacker distribution~$f_A(s)$ denotes the score distribution of samples from the attacker.
 \begin{definition} (Biometric Credential) For a biometric credential, the user score distribution~$f_U(s)$, the attacker score distribution~$f_A(s)$, and the match threshold~$t$ define the presentation function~$\textit{present}_P(i)$. For each principal~${P\in\{U,A\}}$, the allocation function~$\textit{allocate}_P(i)$ draws a random score~$s$ from the distribution~$f_P(s)$. Thus
@@ -1739,7 +1739,7 @@ Without the~\FAR and~\FRR functions the integrator cannot determine the error ra
 The detailed list is in Appendix~\ref{app:Bio_table}.
 
 The practical consequence is that today's authentication mechanisms cannot optimize the match threshold they inherit.
-In 21 of the 23 families we surveyed the threshold cannot be set at all, and in the remaining two it can be set but not informed, since the error-rate functions are not published.
+In 21 of the 23 families we surveyed a specific threshold cannot be set, and in the remaining two it can be set but not informed, since the error-rate functions are not published.
 To support threshold optimization, manufacturers should expose both the match threshold and the~\FAR and~\FRR functions that characterize it.
 This would allow integrators to select thresholds according to their requirements, and as part of the other credentials used in the mechanism.
 
