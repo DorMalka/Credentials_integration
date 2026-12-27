@@ -744,7 +744,6 @@ table [x=s, y=PA_case1] {figs/fig_parabola/quadratic_three_cases.txt};
 \addlegendentry{Attacker}
 \end{axis}
 \end{tikzpicture}
-\vspace{-0.4em}
 \caption{Separated quadratic PDFs.}
 \label{fig:quadratic_case1_pdf}
 \end{subfigure}
@@ -765,7 +764,6 @@ table [x=s, y=PU_case2] {figs/fig_parabola/quadratic_three_cases.txt};
 table [x=s, y=PA_case2] {figs/fig_parabola/quadratic_three_cases.txt};
 \end{axis}
 \end{tikzpicture}
-\vspace{-0.4em}
 \caption{The attacker roots lie within the user roots.}
 \label{fig:quadratic_case2_pdf}
 \end{subfigure}
@@ -787,7 +785,6 @@ table [x=s, y=PU_case3] {figs/fig_parabola/quadratic_three_cases.txt};
 table [x=s, y=PA_case3] {figs/fig_parabola/quadratic_three_cases.txt};
 \end{axis}
 \end{tikzpicture}
-\vspace{-0.4em}
 \caption{Partial overlap of the distributions.}
 \label{fig:quadratic_case3_pdf}
 \end{subfigure}
@@ -1846,21 +1843,23 @@ All artifacts needed to evaluate our core contributions are available in an anon
 \item \emph{Full version.} The full version of this paper, with the proofs and derivations omitted here.
 \item \emph{Code.} The Python scripts that compute the success probabilities, optimize the match thresholds, fit the uniform and quadratic approximations, and generate all figures; and the Java program that scores fingerprints with SourceAFIS~\cite{sourceafis}.
 \item \emph{Scores and figure data.} The genuine and impostor similarity scores we computed with SourceAFIS for both attack scenarios, and the data files from which each figure is plotted.
-\item \emph{Sensor survey.} The list of commercial sensors we surveyed, with the public documentation behind each classification.
 \end{itemize}
 We do not redistribute the \textit{LivDet2015} fingerprint images~\cite{LivDet2015}: they are distributed by the competition organizers under a license agreement. Reviewers can obtain them from the organizers; our released scores allow reproducing all results without the images.
 
 \section{Ethical Considerations} %% CCS: the entire section MAY BE REMOVED only if it is
 This work does not involve experiments with human subjects, recruitment of participants, or collection of new data. Our evaluation uses the existing \textit{LivDet2015} fingerprint dataset~\cite{LivDet2015}, which is available for research use under a license agreement. We use it only to estimate score distributions and error rates. We do not attempt to identify individuals, link samples across datasets, or redistribute the images.
 
-We consulted our institution's IRB. The IRB chair indicated that, because the research uses existing data and introduces no human subjects research procedure, it does not require ethics review.
+Our analysis of spoofing attacks and our sensor survey could also be read by attackers. We consider this risk limited: we introduce no new attack, and the survey relies solely on public documentation and does not disclose vulnerabilities.
+In contrast, our results help integrators choose thresholds that reduce the success of known attacks. We therefore believe that the benefits of this work to users of biometric authentication outweigh its risks.
 
-Our sensor survey relies solely on public documentation. Our results introduce no new attack; rather, they help integrators choose thresholds that reduce the success of known attacks.
+We consulted our institution's IRB. The IRB chair indicated that, because the research uses existing data and introduces no human subjects research procedure, it does not require ethics review.
 
 \section{Generative AI Usage} %% CCS: required when AI tools generated substantive content (including code)
 \label{app:gen_ai}
-We used Claude (Anthropic) and ChatGPT (OpenAI) for two purposes. First, we used them to check the grammar of the paper's text. Second, we used them to help generate the code of our empirical evaluation. All outputs were inspected and manually validated by us to ensure accuracy and originality.
-
+We used Claude (Anthropic) and ChatGPT (OpenAI) for two purposes. First, we used them to check the grammar of the paper's text. Second, we used them to help generate the code of our empirical evaluation.
+We manually reviewed all AI-assisted code to ensure its accuracy.
+We checked that the code correctly implements the definitions and equations in this paper, and corrected or discarded any output that did not.
+We take full responsibility for the content of this paper and its results.
 
 \section{A Sufficient Condition for Integrating Biometric Credentials}
 \label{app:sufficient-condition}
@@ -1888,7 +1887,7 @@ The proof is in the full version of this report~\cite{biometric_full_version}.
 
 \section{Biometric Sensors Survey Table}\label{app:Bio_table}
 \noindent
-Table~\ref{tab:device_survey} shows all the commercially available devices we surveyed. Rows are grouped by threshold exposure, from devices permitting an arbitrary match threshold down to those exposing none, followed by the capture-only devices outside our scope. The~\emph{On-sensor} column indicates whether the device performs matching and emits an accept/reject verdict itself. The~\emph{Threshold exposure} column gives the mechanism, if any, by which an integrator may influence the decision boundary. Families from one manufacturer sharing a modality and threshold mechanism are listed on a single row, so the family counts in the group headings exceed the number of rows. Each entry cites the manufacturer documentation from which its classification was drawn.
+Table~\ref{tab:device_survey} shows all the commercially available devices we surveyed. Rows are grouped by threshold exposure, from devices permitting an arbitrary match threshold down to those exposing none, followed by the capture-only devices outside our scope. The~\emph{On-sensor} column indicates whether the device performs matching and emits an accept/reject verdict itself. The~\emph{Threshold exposure} column gives the mechanism, if any, by which an integrator may influence the decision boundary. Each entry cites the manufacturer documentation from which its classification was drawn.
 % ---------------------------------------------------------------------------
 % Comparison of surveyed biometric device families.
 % Requires: booktabs only. Spans both columns (table*).
