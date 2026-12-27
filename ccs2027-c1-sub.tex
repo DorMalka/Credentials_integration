@@ -1842,9 +1842,9 @@ All artifacts needed to evaluate our core contributions are available in an anon
 \begin{itemize}
 \item \emph{Full version.} The full version of this paper, with the proofs and derivations omitted here.
 \item \emph{Code.} The Python scripts that compute the success probabilities, optimize the match thresholds, fit the uniform and quadratic approximations, and generate all figures; and the Java program that scores fingerprints with SourceAFIS~\cite{sourceafis}.
-\item \emph{Scores and figure data.} The genuine and impostor similarity scores we computed with SourceAFIS for both attack scenarios, and the data files from which each figure is plotted.
+\item \emph{Aggregate results.} The score histograms and error rates for both attack scenarios, and the figure data files.
 \end{itemize}
-We do not redistribute the \textit{LivDet2015} fingerprint images~\cite{LivDet2015}: they are distributed by the competition organizers under a license agreement. Reviewers can obtain them from the organizers; our released scores allow reproducing all results without the images.
+We do not share the \textit{LivDet2015} images~\cite{LivDet2015} or the individual similarity scores derived from them, as the dataset's license agreement restricts redistribution. Researchers can request the images from the organizers, subject to approval. The threshold optimization can be rerun from the aggregate results without the images; recomputing the scores requires them.
 
 \section{Ethical Considerations} %% CCS: the entire section MAY BE REMOVED only if it is
 This work does not involve experiments with human subjects, recruitment of participants, or collection of new data. Our evaluation uses the existing \textit{LivDet2015} fingerprint dataset~\cite{LivDet2015}, which is available for research use under a license agreement. We use it only to estimate score distributions and error rates. We do not attempt to identify individuals, link samples across datasets, or redistribute the images.
@@ -1887,7 +1887,7 @@ The proof is in the full version of this report~\cite{biometric_full_version}.
 
 \section{Biometric Sensors Survey Table}\label{app:Bio_table}
 \noindent
-Table~\ref{tab:device_survey} shows all the commercially available devices we surveyed. Rows are grouped by threshold exposure, from devices permitting an arbitrary match threshold down to those exposing none, followed by the capture-only devices outside our scope. The~\emph{On-sensor} column indicates whether the device performs matching and emits an accept/reject verdict itself. The~\emph{Threshold exposure} column gives the mechanism, if any, by which an integrator may influence the decision boundary. Each entry cites the manufacturer documentation from which its classification was drawn.
+Table~\ref{tab:device_survey} shows all the commercially available devices we surveyed. Rows are grouped by threshold exposure, from devices permitting an arbitrary match threshold down to those exposing none. The~\emph{On-sensor} column indicates whether the device performs matching and emits an accept/reject verdict itself. The~\emph{Threshold exposure} column gives the mechanism, if any, by which an integrator may influence the decision boundary. Each entry cites the manufacturer documentation from which its classification was drawn.
 % ---------------------------------------------------------------------------
 % Comparison of surveyed biometric device families.
 % Requires: booktabs only. Spans both columns (table*).
@@ -1897,7 +1897,7 @@ Table~\ref{tab:device_survey} shows all the commercially available devices we su
 
 \section{Closed Form of the Quadratic Optimal Threshold}\label{app:quad_opt_thr}
 \noindent
-We derive the optimal threshold for a quadratic distribution, which is a second-order approximation of a biometric credential score distribution. As shown in~$(\S\ref{sec:quadratic_biocred})$, the optimal threshold is the single real root of the cubic in the third interval.
+We derive the optimal threshold for a quadratic distribution. As shown in~$(\S\ref{sec:quadratic_biocred})$, the optimal threshold is the single real root of the cubic in the third interval.
 Let
 \begingroup\allowdisplaybreaks
 \begin{align*}
