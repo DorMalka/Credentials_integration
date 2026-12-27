@@ -104,6 +104,8 @@ Based on our results, manufacturers should change their interfaces so integrator
 \ccsdesc[500]{Security and privacy~Access control}
 \ccsdesc[500]{Security and privacy~Formal methods and theory of security} %% CCS: DO NOT REMOVE but you MAY update
 
+\keywords{biometrics, authentication mechanisms}
+
 \maketitle
 
 \section{Introduction}
@@ -163,7 +165,7 @@ P^{1}_{\text{safe}},
 P^{2}_{\text{safe}}(t) &= 1 - \FAR(t) - \FRR(t) + \FAR(t) \cdot \FRR(t),\\
 P^{2}_{\text{loss}}(t) &= \FRR(t)\bigl(1 - \FAR(t)\bigr),\\
 P^{2}_{\text{leak}}(t) &= \FAR(t)\bigl(1 - \FRR(t)\bigr),\\
-P^{2}_{\text{theft}}(t) &= \FAR(t) \cdot \FRR(t).
+P^{2}_{\text{stolen}}(t) &= \FAR(t) \cdot \FRR(t).
 \end{align*}
 }
 Biometric credentials are increasingly adopted for access control, used in~81\% of smartphones and~70\% of financial banking services, mainly through face or fingerprint verification~\cite{most_smartphones_biometric,financial_biometric}. They rely on unique physical properties that make them difficult to forge~\cite{biometric_importance}. Biometric credentials are evaluated by a sensor that obtains a~\emph{sample}. It calculates a \emph{similarity score} between that sample and a~\emph{reference} stored in advance. Since a user is more likely than an attacker to produce a high score, the sensor outputs~\emph{accept} if the score exceeds a~\emph{match threshold} or \emph{reject} otherwise. This is in contrast to \emph{atomic credentials}, like passwords, which are evaluated according to a perfect match criterion. Those have a set probability of being \emph{lost}, or \emph{leaked} to an attacker.
@@ -1229,7 +1231,7 @@ table [x=T_eer, y=P_or_eer] {figs/fig_spoofed_users/livdet_sourceafis_success_an
 \label{tab:psafe_sweep_improvement}
 \begin{tabular}{cccccccccc}
 \toprule
-$\mathbf{P_{safe}}$ & $P_{loss}$ & $P_{leak}$ & $P_{theft}$ & AND at EER & OR at EER & Max AND & Max OR & Improvement \\
+$\mathbf{P_{safe}}$ & $P_{loss}$ & $P_{leak}$ & $P_{stolen}$ & AND at EER & OR at EER & Max AND & Max OR & Improvement \\
 \midrule
 \textbf{0.60} & 0.30 & 0.05 & 0.05 & \textbf{0.45} & 0.58 & 0.60 & \textbf{0.66} & 20.25\% \\
 \textbf{0.60} & 0.05 & 0.30 & 0.05 & 0.57 & \textbf{0.45} & \textbf{0.68} & 0.60 & 24.94\% \\
@@ -1839,7 +1841,7 @@ $^{\S}$Face detection only: no template store and no identity decision.
 All artifacts needed to evaluate our core contributions are available in an anonymous repository~\cite{biometric_full_version}:
 \begin{itemize}
 \item \emph{Full version.} The full version of this paper, with the proofs and derivations omitted here.
-\item \emph{Code.} The Python scripts that compute the success probabilities, optimize the match thresholds, fit the uniform and quadratic approximations, and generate all figures; and the Java program that scores fingerprints with SourceAFIS~\cite{sourceafis}.
+\item \emph{Code.} The Python scripts that compute the success probabilities, optimize the match thresholds, fit the uniform and quadratic approximations, and generate the figure data; and the Java program that scores fingerprints with SourceAFIS~\cite{sourceafis}.
 \item \emph{Aggregate results.} The score histograms and error rates for both attack scenarios, and the figure data files.
 \end{itemize}
 We do not share the \textit{LivDet2015} images~\cite{LivDet2015} or the individual similarity scores derived from them, as the dataset's license agreement restricts redistribution. Researchers can request the images from the organizers, subject to approval. The threshold optimization can be rerun from the aggregate results without the images; recomputing the scores requires them.
