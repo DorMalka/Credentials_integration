@@ -1838,19 +1838,19 @@ $^{\S}$Face detection only: no template store and no identity decision.
 
 \section{Open Science} %% CCS: DO NOT REMOVE
 \label{app:open_science}
-All artifacts needed to evaluate our core contributions are available in an anonymous repository~\cite{biometric_full_version}:
+All artifacts needed to evaluate our core contributions are available in an anonimized repository~\cite{biometric_full_version}:
 \begin{itemize}
 \item \emph{Full version.} The full version of this paper, with the proofs and derivations omitted here.
-\item \emph{Code.} The Python scripts that compute the success probabilities, optimize the match thresholds, fit the uniform and quadratic approximations, and generate the figure data; and the Java program that scores fingerprints with SourceAFIS~\cite{sourceafis}.
+\item \emph{Code.} The Python scripts that compute the success probabilities, optimize the match thresholds, fit the uniform and quadratic approximations, and generate the figure data; and the code that scores fingerprints with SourceAFIS~\cite{sourceafis}.
 \item \emph{Aggregate results.} The score histograms and error rates for both attack scenarios, and the figure data files.
 \end{itemize}
-We do not share the \textit{LivDet2015} images~\cite{LivDet2015} or the individual similarity scores derived from them, as the dataset's license agreement restricts redistribution. Researchers can request the images from the organizers, subject to approval. The threshold optimization can be rerun from the aggregate results without the images; recomputing the scores requires them.
+We do not share the \textit{LivDet2015} images~\cite{LivDet2015} or the individual similarity scores derived from them, as the dataset's license agreement restricts redistribution. Researchers can request the images from their creators. The threshold optimization can be rerun from the aggregate results without the images; recomputing the scores requires them.
 
 \section{Ethical Considerations} %% CCS: the entire section MAY BE REMOVED only if it is
 This work does not involve experiments with human subjects, recruitment of participants, or collection of new data. Our evaluation uses the existing \textit{LivDet2015} fingerprint dataset~\cite{LivDet2015}, which is available for research use under a license agreement. We use it only to estimate score distributions and error rates. We do not attempt to identify individuals, link samples across datasets, or redistribute the images.
 
-Our analysis of spoofing attacks and our sensor survey could also be read by attackers. We consider this risk limited: we introduce no new attack, and the survey relies solely on public documentation and does not disclose vulnerabilities.
-In contrast, our results help integrators choose thresholds that reduce the success of known attacks. We therefore believe that the benefits of this work to users of biometric authentication outweigh its risks.
+Our analysis of spoofing attacks and our sensor survey could also be read by attackers. We consider this risk limited: the survey relies solely on public documentation.
+Our results do help integrators choose thresholds that reduce the success of known attacks. We therefore believe that the benefits of this work to users of biometric authentication outweigh its risks.
 
 We consulted our institution's IRB. The IRB chair indicated that, because the research uses existing data and introduces no human subjects research procedure, it does not require ethics review.
 
